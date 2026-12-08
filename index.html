@@ -26,6 +26,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{background:var(--bg);color:var(--txt);font-family:'Manrope',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html,body,main{overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 img,svg{display:block}
@@ -127,8 +128,10 @@ section.bloco{padding:84px 0 20px}
 .card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:10px;transition:transform .45s var(--ease),border-color .3s,box-shadow .45s}
 .card:hover{transform:translateY(-8px);border-color:#4a3f1c;box-shadow:0 34px 60px -34px rgba(201,162,39,.7)}
 .card .foto{position:relative;background:#fff;border-radius:19px;aspect-ratio:1/1.02;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.card .foto img{width:88%;height:88%;object-fit:contain;transition:transform .8s var(--ease)}
-.card:hover .foto img{transform:scale(1.08) rotate(-1.5deg)}
+.cores img{position:absolute;opacity:0;transform:scale(.94);transition:opacity 1s var(--ease),transform 1.3s var(--ease)}
+.cores img.on{opacity:1;transform:none}
+.card .foto img{left:6%;top:6%;width:88%;height:88%;object-fit:contain}
+.card:hover .foto img.on{transform:scale(1.08) rotate(-1.5deg)}
 .card .corpo{padding:14px 8px 6px;display:flex;flex-direction:column;flex:1}
 .card h3{font-size:19px;letter-spacing:-.02em}
 .card .spec{font-size:13px;color:var(--mut);margin-top:2px}
@@ -150,16 +153,39 @@ section.bloco{padding:84px 0 20px}
 .passo h3{font-size:17px;margin-bottom:6px}
 .passo p{color:var(--mut);font-size:14px}
 
-/* assinar x comprar */
-.compara{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.lado{border-radius:var(--r);padding:26px;border:1px solid var(--line);background:var(--card)}
-.lado.bom{border-color:#3a3115;background:linear-gradient(180deg,#15120a,#0f0f0f)}
-.lado h3{font-size:20px;margin-bottom:14px}
-.lado ul{list-style:none;display:grid;gap:12px}
-.lado li{display:flex;gap:10px;align-items:flex-start;color:#d8d2bd}
-.lado li svg{flex:none;width:20px;height:20px;margin-top:1px}
-.lado.ruim li svg{color:var(--red2)}
-.lado.bom li svg{color:var(--green2)}
+/* comprar x alugar */
+.cmp{border-radius:28px;border:1px solid var(--line);background:#0b0b0b;overflow:hidden}
+.cmp-l{display:grid;grid-template-columns:30% 35% 35%;border-top:1px solid #181818}
+.cmp-l:first-child{border-top:0}
+.cmp-l > div{padding:15px 20px;display:flex;gap:12px;align-items:center;min-width:0}
+.cmp-l .rot{font-weight:800;color:#e2dcc6;font-size:15px}
+.cmp-l .alu{background:linear-gradient(90deg,rgba(201,162,39,.11),rgba(201,162,39,.04));border-left:1px solid #3a3115}
+.cel{min-width:0}
+.cel b{display:block;font-size:15px;line-height:1.3}
+.cel small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.35}
+.com .cel b{color:#e8e2cc}
+.ic-c{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.ic-c svg{width:16px;height:16px}
+.ic-c.nao{background:var(--red-soft);color:var(--red2)}
+.ic-c.mais{background:rgba(255,183,77,.13);color:#ffc06b}
+.ic-c.neutro{background:#1b1b1b;color:var(--mut)}
+.ic-c.sim{background:var(--green-soft);color:var(--green2)}
+.cmp-l.vis .ic-c{animation:pulo .55s var(--ease) backwards;animation-delay:calc(var(--d,0ms) + 250ms)}
+.cmp-topo > div{padding-top:20px;padding-bottom:20px}
+.cmp-topo .cel b{font-size:19px;letter-spacing:-.02em}
+.cmp-topo .alu{border-top:2px solid var(--gold);flex-wrap:wrap}
+.mini{position:relative;flex:none;width:58px;height:70px;border-radius:14px;background:#fff;overflow:hidden}
+.mini img{left:7%;top:6%;width:86%;height:88%;object-fit:contain}
+.logo-mini{flex:none;width:42px;height:42px;border-radius:12px;object-fit:cover}
+.melhor{margin-left:auto;padding:5px 10px;border-radius:999px;background:var(--gold-g);color:#1a1405;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;animation:pulsoOuro 2.4s ease-out infinite}
+@keyframes pulsoOuro{0%{box-shadow:0 0 0 0 rgba(201,162,39,.55)}80%,100%{box-shadow:0 0 0 10px rgba(201,162,39,0)}}
+.cmp-total{background:#0f0e0a}
+.cmp-total > div{padding-top:22px;padding-bottom:22px}
+.cmp-total .grande{font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp-total .com .grande{color:var(--red2)}
+.cmp-total .grande em{font-style:normal;font-size:14px;letter-spacing:0;-webkit-text-fill-color:var(--mut)}
+.cmp-pe{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:16px}
+.cmp-pe p{font-size:12.5px;color:var(--dim);max-width:640px}
 
 /* faixa nome sujo */
 .limpo{margin-top:16px;display:flex;align-items:center;gap:20px;padding:26px 28px;border-radius:var(--r);background:linear-gradient(120deg,rgba(51,224,140,.13),rgba(51,224,140,.03) 60%);border:1px solid rgba(51,224,140,.3)}
@@ -195,7 +221,8 @@ footer .wrap > div:last-child{max-width:560px}
 .prod{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
 .foto-prod{position:sticky;top:92px;background:#fff;border-radius:34px;height:min(640px,calc(100vh - 120px));min-height:460px;display:flex;align-items:center;justify-content:center;overflow:hidden;
   box-shadow:0 60px 100px -60px rgba(201,162,39,.6),0 0 0 1px rgba(255,255,255,.08);animation:chegar .9s var(--ease) backwards}
-.foto-prod img{height:84%;width:auto;max-width:88%;object-fit:contain;animation:flutuar 6s ease-in-out infinite}
+.cores-prod{position:relative;height:84%;aspect-ratio:612/760;max-width:88%;animation:flutuar 6s ease-in-out infinite}
+.cores-prod img{inset:0;width:100%;height:100%;object-fit:contain}
 .foto-prod .tag{top:22px;left:22px}
 .foto-prod .nota{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;color:#8a8a8a;font-weight:700}
 .info{animation:subir .8s var(--ease) backwards .15s}
@@ -298,7 +325,25 @@ footer .wrap > div:last-child{max-width:560px}
   .faixa .wrap{grid-template-columns:1fr 1fr;gap:18px}
   .faixa b{font-size:21px}
   section.bloco{padding:60px 0 10px}
-  .compara{grid-template-columns:1fr}
+  .cmp{border-radius:22px}
+  .cmp-l{grid-template-columns:1fr 1fr}
+  .cmp-l > div{padding:8px 12px 14px;gap:9px;align-items:flex-start}
+  .cmp-l .rot{grid-column:1/-1;padding:14px 14px 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+  .cmp-topo .rot{text-transform:none;letter-spacing:0;font-size:15px;color:#e2dcc6;padding-bottom:10px}
+  .cmp-topo > div{padding-top:12px;padding-bottom:14px}
+  .cmp-topo .cel b{font-size:16px}
+  .cmp-topo .alu{border-top:0}
+  .cmp-topo .com,.cmp-topo .alu{flex-direction:column;align-items:flex-start;gap:8px}
+  .melhor{margin-left:0;font-size:9.5px;padding:4px 8px}
+  .logo-mini{width:32px;height:32px;border-radius:9px}
+  .cel b{font-size:13.5px}
+  .cel small{font-size:11.5px}
+  .ic-c{width:24px;height:24px}
+  .ic-c svg{width:13px;height:13px}
+  .cmp-total .rot{color:var(--txt)}
+  .cmp-total .grande{font-size:21px}
+  .cmp-total .grande em{font-size:11px}
+  .cmp-pe .btn{width:100%}
   .passos{grid-template-columns:1fr;gap:12px}
   .limpo{flex-direction:column;align-items:flex-start;padding:22px}
   .ordem{margin-left:0;width:100%}
@@ -336,6 +381,7 @@ footer .wrap > div:last-child{max-width:560px}
     <nav class="menu">
       <a href="./#iphones">iPhones</a>
       <a href="./#como">Como funciona</a>
+      <a href="./#comparar">Comprar ou alugar</a>
       <a href="./#duvidas">Dúvidas</a>
     </nav>
     <a class="btn btn-ouro" href="./#iphones"><span class="so-pc">Escolher meu iPhone</span><span class="so-cel">Ver iPhones</span></a>
@@ -388,19 +434,11 @@ footer .wrap > div:last-child{max-width:560px}
     </div>
   </section>
 
-  <section class="bloco">
+  <section class="bloco" id="comparar">
     <div class="wrap">
-      <div class="titulo rev"><div><span class="eyebrow">Compare</span><h2>Assinar ou comprar?</h2></div></div>
-      <div class="compara">
-        <div class="lado ruim rev">
-          <h3>Comprar o iPhone</h3>
-          <ul id="lista-ruim"></ul>
-        </div>
-        <div class="lado bom rev" style="--d:120ms">
-          <h3><span class="dourado">Assinar</span> com a Atacado Continental</h3>
-          <ul id="lista-bom"></ul>
-        </div>
-      </div>
+      <div class="titulo rev"><div><span class="eyebrow">Compare</span><h2>Comprar ou alugar?</h2></div><p>A conta de um iPhone 17 Pro Max de 256 GB: comprando na loja da Apple ou alugando com a Atacado Continental.</p></div>
+      <div class="cmp" id="cmp"></div>
+      <div class="cmp-pe" id="cmp-pe"></div>
       <div class="limpo rev" id="limpo"></div>
     </div>
   </section>
@@ -410,6 +448,7 @@ footer .wrap > div:last-child{max-width:560px}
       <div class="titulo rev"><div><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes</h2></div></div>
       <div class="faq">
         <details class="rev"><summary>Tenho nome sujo. Posso assinar?</summary><p>Pode. A gente não consulta SPC nem Serasa. Você faz o cadastro, a gente entra em contato pelo WhatsApp e combina tudo com você.</p></details>
+        <details class="rev"><summary>O que vem junto com o iPhone?</summary><p>Capa, película, carregador (fonte e cabo), seguro, manutenção e suporte 24 horas. Tudo já está incluso na mensalidade.</p></details>
         <details class="rev"><summary>O que é a assinatura de iPhone?</summary><p>Você usa o iPhone pagando uma mensalidade fixa, pelo tempo do plano que escolher (de 1 a 4 anos), sem precisar pagar o aparelho todo de uma vez.</p></details>
         <details class="rev"><summary>Posso escolher a memória e a cor?</summary><p>Todos os iPhones vêm com a memória inicial do modelo: 128 GB, ou 256 GB nos modelos que já começam nessa memória (15 Pro Max, 16 Pro Max, 17 Pro e 17 Pro Max). A cor é definida pela loja, conforme a disponibilidade.</p></details>
         <details class="rev"><summary>Por que lista de espera?</summary><p>Os aparelhos chegam aos poucos. Quem faz o cadastro é chamado primeiro, na ordem de chegada, assim que o modelo escolhido estiver disponível.</p></details>
@@ -445,36 +484,40 @@ const SUPABASE_KEY = 'sb_publishable_koeQ9AdywVIT_Y3_SGPKmQ_cMJyEPvF';
 // ====== Catálogo ======
 // Cada iPhone vem só na memória inicial; a cor a loja escolhe conforme a disponibilidade.
 // p = mensalidade nos planos de 1, 2, 3 e 4 anos (12, 24, 36 e 48 meses). Para mudar um preço, troque aqui.
-// Fotos oficiais da Apple, em fotos/<id>.webp
+// cores = fotos que vão passando (a primeira aparece primeiro); t = segundos entre uma cor e outra.
+// Cada iPhone tem um tempo diferente para as fotos não trocarem todas juntas.
+// Fotos oficiais da Apple, em fotos/<id>-<cor>.webp
 const PLANOS = [12, 24, 36, 48];
 const MODELOS = [
-  {id: 'iphone-17-pro-max', nome: 'iPhone 17 Pro Max', serie: 17, cap: '256 GB', p: [689.9, 639.9, 559.9, 539.9], tag: 'Lançamento',
+  {id: 'iphone-17-pro-max', nome: 'iPhone 17 Pro Max', serie: 17, cap: '256 GB', t: 3.5, cores: ['laranja', 'prateado', 'azul'], p: [689.9, 639.9, 559.9, 539.9], tag: 'Lançamento',
     desc: 'Chip A19 Pro, a maior bateria já colocada em um iPhone e zoom óptico de até 8x. Tela de 6,9".'},
-  {id: 'iphone-17-pro', nome: 'iPhone 17 Pro', serie: 17, cap: '256 GB', p: [639.9, 599.9, 519.9, 499.9], tag: 'Lançamento',
+  {id: 'iphone-17-pro', nome: 'iPhone 17 Pro', serie: 17, cap: '256 GB', t: 4, cores: ['azul', 'prateado', 'laranja'], p: [639.9, 599.9, 519.9, 499.9], tag: 'Lançamento',
     desc: 'Chip A19 Pro, três câmeras de 48 MP e zoom óptico de até 8x. Tela de 6,3".'},
-  {id: 'iphone-16-pro-max', nome: 'iPhone 16 Pro Max', serie: 16, cap: '256 GB', p: [659.9, 609.9, 529.9, 509.9],
+  {id: 'iphone-16-pro-max', nome: 'iPhone 16 Pro Max', serie: 16, cap: '256 GB', t: 5.5, cores: ['deserto', 'natural', 'branco', 'preto'], p: [659.9, 609.9, 529.9, 509.9],
     desc: 'Chip A18 Pro, titânio, Controle da Câmera e zoom óptico de 5x. Tela de 6,9".'},
-  {id: 'iphone-16-pro', nome: 'iPhone 16 Pro', serie: 16, cap: '128 GB', p: [599.9, 559.9, 489.9, 469.9],
+  {id: 'iphone-16-pro', nome: 'iPhone 16 Pro', serie: 16, cap: '128 GB', t: 4.5, cores: ['natural', 'deserto', 'branco', 'preto'], p: [599.9, 559.9, 489.9, 469.9],
     desc: 'Chip A18 Pro, titânio, Controle da Câmera e zoom óptico de 5x. Tela de 6,3".'},
-  {id: 'iphone-16', nome: 'iPhone 16', serie: 16, cap: '128 GB', p: [398.9, 379.9, 341.9, 332.4], tag: 'Mais procurado', verde: true,
+  {id: 'iphone-16', nome: 'iPhone 16', serie: 16, cap: '128 GB', t: 5, cores: ['ultramarino', 'verde', 'rosa', 'branco', 'preto'], p: [398.9, 379.9, 341.9, 332.4], tag: 'Mais procurado', verde: true,
     desc: 'Chip A18, Controle da Câmera e câmera de 48 MP. Tela de 6,1".'},
-  {id: 'iphone-15-pro-max', nome: 'iPhone 15 Pro Max', serie: 15, cap: '256 GB', p: [629.9, 589.9, 509.9, 489.9],
+  {id: 'iphone-15-pro-max', nome: 'iPhone 15 Pro Max', serie: 15, cap: '256 GB', t: 3.5, cores: ['natural', 'azul', 'branco', 'preto'], p: [629.9, 589.9, 509.9, 489.9],
     desc: 'Titânio, chip A17 Pro, botão de Ação e zoom óptico de 5x. Tela de 6,7".'},
-  {id: 'iphone-15-pro', nome: 'iPhone 15 Pro', serie: 15, cap: '128 GB', p: [568.9, 521.9, 444.9, 429.9],
+  {id: 'iphone-15-pro', nome: 'iPhone 15 Pro', serie: 15, cap: '128 GB', t: 4, cores: ['azul', 'natural', 'branco', 'preto'], p: [568.9, 521.9, 444.9, 429.9],
     desc: 'Titânio, chip A17 Pro, botão de Ação e USB-C. Tela de 6,1".'},
-  {id: 'iphone-15', nome: 'iPhone 15', serie: 15, cap: '128 GB', p: [436.9, 395.9, 339.9, 324.9],
+  {id: 'iphone-15', nome: 'iPhone 15', serie: 15, cap: '128 GB', t: 5.5, cores: ['rosa', 'amarelo', 'verde', 'azul', 'preto'], p: [436.9, 395.9, 339.9, 324.9],
     desc: 'Dynamic Island, câmera de 48 MP e USB-C. Tela de 6,1".'},
-  {id: 'iphone-14-pro-max', nome: 'iPhone 14 Pro Max', serie: 14, cap: '128 GB', p: [509.9, 469.9, 409.9, 399.9],
+  {id: 'iphone-14-pro-max', nome: 'iPhone 14 Pro Max', serie: 14, cap: '128 GB', t: 4.5, cores: ['roxo', 'dourado', 'prateado', 'preto'], p: [509.9, 469.9, 409.9, 399.9],
     desc: 'Chip A16 Bionic, Dynamic Island e câmera de 48 MP. Tela de 6,7".'},
-  {id: 'iphone-14-pro', nome: 'iPhone 14 Pro', serie: 14, cap: '128 GB', p: [469.9, 439.9, 379.9, 369.9],
+  {id: 'iphone-14-pro', nome: 'iPhone 14 Pro', serie: 14, cap: '128 GB', t: 5, cores: ['dourado', 'roxo', 'prateado', 'preto'], p: [469.9, 439.9, 379.9, 369.9],
     desc: 'Chip A16 Bionic, Dynamic Island e câmera de 48 MP. Tela de 6,1".'},
-  {id: 'iphone-14', nome: 'iPhone 14', serie: 14, cap: '128 GB', p: [257, 247, 237, 227], tag: 'Menor preço', verde: true,
+  {id: 'iphone-14', nome: 'iPhone 14', serie: 14, cap: '128 GB', t: 3.5, cores: ['azul', 'roxo', 'amarelo', 'meianoite', 'estelar', 'vermelho'], p: [257, 247, 237, 227], tag: 'Menor preço', verde: true,
     desc: 'Chip A15 Bionic, câmera dupla de 12 MP e tela de 6,1".'}
 ];
 MODELOS.forEach((m, i) => m.ordem = i);
 const VITRINE = ['iphone-17-pro-max', 'iphone-16', 'iphone-15-pro', 'iphone-17-pro', 'iphone-14'];
 
-const foto = m => `fotos/${m.id}.webp`;
+const foto = (m, c = m.cores[0]) => `fotos/${m.id}-${c}.webp`;
+// Todas as cores do modelo, uma em cima da outra: a primeira aparece e as outras vão entrando
+const pilha = (m, prio = false) => m.cores.map((c, i) => `<img src="${foto(m, c)}" alt="${i ? '' : h(m.nome)}"${i ? ' loading="lazy"' : ' class="on"' + (prio ? ' fetchpriority="high"' : ' loading="lazy"')} decoding="async" width="612" height="760">`).join('');
 const valor = (m, meses) => m.p[PLANOS.indexOf(meses)];
 const aPartir = m => Math.min(...m.p);
 const brl = v => v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
@@ -494,7 +537,10 @@ const I = {
   conversa: svg('<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/>'),
   cartao: svg('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>'),
   chip: svg('<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'),
-  cores: svg('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/>')
+  cores: svg('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/>'),
+  mais: svg('<path d="M12 5v14M5 12h14"/>'),
+  caixa: svg('<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>'),
+  sacola: svg('<path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>')
 };
 
 // De onde a pessoa veio (Instagram, link com ?origem=...). Vai junto para a aba do iPhone.
@@ -523,6 +569,25 @@ function contar(el){
   const alvo = Number(el.dataset.n), din = 'brl' in el.dataset;
   animarNumero(0, alvo, 1400, v => el.textContent = (el.dataset.pre || '') + (din ? brl(v) : Math.round(v)) + (el.dataset.pos || ''));
 }
+// Cores que vão passando: cada foto troca no tempo do seu iPhone (data-t), só enquanto aparece na tela
+const corIO = 'IntersectionObserver' in window
+  ? new IntersectionObserver(es => es.forEach(x => x.isIntersecting ? ligarCores(x.target) : desligarCores(x.target)), {rootMargin: '60px 0px'})
+  : null;
+function ligarCores(el){
+  const imgs = [...el.querySelectorAll('img')];
+  if (el._tm || reduz || imgs.length < 2) return;
+  el._tm = setInterval(() => {
+    if (document.hidden) return;
+    const i = imgs.findIndex(x => x.classList.contains('on'));
+    const prox = imgs[(i + 1) % imgs.length];
+    if (!prox.complete || !prox.naturalWidth){ prox.loading = 'eager'; return; }   // espera a foto chegar
+    imgs[i].classList.remove('on'); imgs[i].alt = '';
+    prox.classList.add('on'); prox.alt = el.dataset.nome || '';
+  }, Number(el.dataset.t || 4) * 1000);
+}
+function desligarCores(el){ clearInterval(el._tm); el._tm = null; }
+function girarCores(raiz){ raiz.querySelectorAll('[data-t]').forEach(el => corIO ? corIO.observe(el) : ligarCores(el)); }
+function pararCores(raiz){ raiz.querySelectorAll('[data-t]').forEach(el => { desligarCores(el); if (corIO) corIO.unobserve(el); }); }
 window.addEventListener('scroll', () => document.getElementById('topo').classList.toggle('rolou', scrollY > 8), {passive: true});
 
 // ====== Página inicial ======
@@ -532,7 +597,7 @@ const SERIES = [['todos', 'Todos'], [17, 'iPhone 17'], [16, 'iPhone 16'], [15, '
 function cardHtml(m, i){
   return `<a class="card entra" style="--d:${(i % 4) * 80}ms" href="${linkModelo(m)}" target="_blank" rel="noopener" aria-label="Ver planos do ${h(m.nome)} (abre em nova aba)">
     ${m.tag ? `<span class="tag ${m.verde ? 'verde' : ''}">${h(m.tag)}</span>` : ''}
-    <div class="foto"><img src="${foto(m)}" alt="${h(m.nome)}" loading="lazy" decoding="async" width="612" height="760"></div>
+    <div class="foto cores" data-t="${m.t}" data-nome="${h(m.nome)}">${pilha(m)}</div>
     <div class="corpo">
       <h3>${h(m.nome)}</h3>
       <div class="spec">${h(m.cap)}</div>
@@ -545,11 +610,13 @@ function desenharGrade(){
   if (estado.ordem === 'menor') lista = lista.slice().sort((a, b) => aPartir(a) - aPartir(b));
   else if (estado.ordem === 'maior') lista = lista.slice().sort((a, b) => aPartir(b) - aPartir(a));
   const grade = document.getElementById('grade');
+  pararCores(grade);
   grade.innerHTML = lista.map(cardHtml).join('');
   document.getElementById('filtros').innerHTML = SERIES.map(([k, l]) => `<button class="chip ${estado.serie === k ? 'on' : ''}" data-serie="${k}">${l}</button>`).join('') +
     `<label class="ordem">Ordenar <select id="ordem"><option value="novos">Mais novos</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></label>`;
   document.getElementById('ordem').value = estado.ordem;
   observar(grade);
+  girarCores(grade);
 }
 
 // Vitrine do topo: fotos que trocam sozinhas, com barrinhas de progresso
@@ -591,7 +658,7 @@ function montarInicio(){
   const menor = Math.min(...MODELOS.map(aPartir));
   document.getElementById('selos').innerHTML = ['Pode assinar com nome sujo', 'Mensalidade fixa', 'Não prende o limite do cartão', 'Atendimento pelo WhatsApp']
     .map(t => `<span class="selo">${I.ok}${t}</span>`).join('');
-  const frases = ['Sem consulta ao SPC e Serasa', 'Pode assinar com nome sujo', 'Mensalidade fixa', 'Do iPhone 14 ao 17 Pro Max', 'A partir de ' + brl(menor) + ' por mês', 'Planos de 1 a 4 anos', 'Atendimento pelo WhatsApp'];
+  const frases = ['Sem consulta ao SPC e Serasa', 'Pode assinar com nome sujo', 'Mensalidade fixa', 'Do iPhone 14 ao 17 Pro Max', 'A partir de ' + brl(menor) + ' por mês', 'Capa, película e carregador inclusos', 'Seguro e manutenção inclusos', 'Suporte 24 horas', 'Planos de 1 a 4 anos'];
   const uma = frases.map(f => `<span>${h(f)}</span>`).join('');
   document.getElementById('trilho').innerHTML = uma + uma;
   document.getElementById('faixa').innerHTML = `
@@ -599,12 +666,48 @@ function montarInicio(){
     <div class="rev" style="--d:90ms"><b data-n="${menor}" data-brl>${brl(menor)}</b><span>mensalidade a partir de</span></div>
     <div class="rev" style="--d:180ms"><b data-n="4" data-pos=" planos">4 planos</b><span>de 1, 2, 3 ou 4 anos</span></div>
     <div class="rev" style="--d:270ms"><b>Sem SPC</b><span>nem Serasa: aceitamos nome sujo</span></div>`;
-  document.getElementById('lista-ruim').innerHTML = ['No crediário e no cartão, consultam SPC e Serasa', 'Paga tudo de uma vez ou prende o limite do cartão', 'Parcelas longas com juros']
-    .map(t => `<li>${I.x}${t}</li>`).join('');
-  document.getElementById('lista-bom').innerHTML = ['Sem consulta ao SPC e Serasa: pode assinar com nome sujo', 'Mensalidade fixa que cabe no bolso', 'Não prende o limite do cartão', 'Você escolhe o plano: de 1 a 4 anos']
-    .map(t => `<li>${I.ok}${t}</li>`).join('');
+  montarComparar();
   document.getElementById('limpo').innerHTML = `<div class="ic">${I.pessoa}</div><div><h3>Nome sujo? Pode assinar.</h3><p>A Atacado Continental não consulta SPC nem Serasa. Faça seu cadastro e a gente entra em contato pelo WhatsApp.</p></div>`;
   desenharGrade();
+}
+
+// ====== Comprar ou alugar (iPhone 17 Pro Max de 256 GB) ======
+// Preços da loja oficial da Apple no Brasil. Para atualizar, troque aqui.
+// iphone e tela: preço de lançamento (set/2025); capa de silicone, película Belkin e carregador de 20W: dez/2026.
+const COMPRA = {iphone: 12499, capa: 529, pelicula: 329, fonte: 219, tela: 3282};
+function montarComparar(){
+  const m = MODELOS.find(x => x.id === 'iphone-17-pro-max');
+  const reais = v => brl(v).replace(',00', '');
+  const total = COMPRA.iphone + COMPRA.capa + COMPRA.pelicula + COMPRA.fonte;
+  const ic = {nao: I.x, sim: I.ok, mais: I.mais, neutro: I.caixa};
+  const cel = (tipo, b, s = '') => `<span class="ic-c ${tipo}">${ic[tipo]}</span><div class="cel"><b>${b}</b>${s ? `<small>${s}</small>` : ''}</div>`;
+  const linhas = [
+    ['Para começar', cel('nao', reais(COMPRA.iphone) + ' à vista', 'ou 12x de ' + brl(COMPRA.iphone / 12) + ' no cartão'), cel('sim', 'R$ 0 de entrada', 'Você paga só a mensalidade')],
+    ['Nome sujo', cel('nao', 'Só à vista', 'para parcelar precisa de nome limpo e limite'), cel('sim', 'Pode alugar', 'Não consultamos SPC nem Serasa')],
+    ['Limite do cartão', cel('nao', 'Prende ' + reais(COMPRA.iphone), 'do limite, se parcelar'), cel('sim', 'Não usa o limite', 'Paga por mês, no link ou Pix')],
+    ['Capa', cel('mais', '+ ' + reais(COMPRA.capa), 'capa de silicone da Apple'), cel('sim', 'Inclusa')],
+    ['Película', cel('mais', '+ ' + reais(COMPRA.pelicula), 'película vendida na Apple'), cel('sim', 'Inclusa')],
+    ['Carregador (fonte)', cel('mais', '+ ' + reais(COMPRA.fonte), 'não vem na caixa'), cel('sim', 'Incluso')],
+    ['Cabo', cel('neutro', 'Vem na caixa'), cel('sim', 'Incluso')],
+    ['Seguro', cel('nao', 'Não tem', 'contrata e paga à parte'), cel('sim', 'Incluso')],
+    ['Manutenção', cel('nao', 'Por sua conta', 'trocar a tela custa ' + reais(COMPRA.tela) + ' na Apple'), cel('sim', 'Inclusa')],
+    ['Suporte 24 horas', cel('nao', 'Não tem'), cel('sim', 'Tem', 'a qualquer hora do dia')]
+  ];
+  document.getElementById('cmp').innerHTML = `
+    <div class="cmp-l cmp-topo rev">
+      <div class="rot"><div class="mini cores" data-t="${m.t}" data-nome="${h(m.nome)}">${pilha(m)}</div><div class="cel"><b>${h(m.nome)}</b><small>${h(m.cap)}</small></div></div>
+      <div class="com"><span class="ic-c nao">${I.sacola}</span><div class="cel"><b>Comprar</b><small>pagando o aparelho na loja</small></div></div>
+      <div class="alu"><img class="logo-mini" src="logo.png" alt=""><div class="cel"><b class="dourado">Alugar</b><small>com a Atacado Continental</small></div><span class="melhor">Melhor escolha</span></div>
+    </div>
+    ${linhas.map(([rot, com, alu], i) => `<div class="cmp-l rev" style="--d:${i * 50}ms"><div class="rot">${rot}</div><div class="com">${com}</div><div class="alu">${alu}</div></div>`).join('')}
+    <div class="cmp-l cmp-total rev">
+      <div class="rot">Para sair com tudo</div>
+      <div class="com"><div class="cel"><b class="grande"><span data-n="${total}" data-brl>${brl(total)}</span></b><small>aparelho, capa, película e carregador, sem seguro</small></div></div>
+      <div class="alu"><div class="cel"><b class="grande dourado"><span data-n="${aPartir(m)}" data-brl>${brl(aPartir(m))}</span><em>/mês</em></b><small>a partir de, no plano de 4 anos, com tudo incluso</small></div></div>
+    </div>`;
+  document.getElementById('cmp-pe').innerHTML = `<p>Preços da loja oficial da Apple no Brasil: iPhone 17 Pro Max de 256 GB e troca de tela pelo preço de lançamento (set/2025); capa de silicone, película e carregador de 20W em dez/2026. Valores de referência.</p>
+    <a class="btn btn-ouro" href="${linkModelo(m)}" target="_blank" rel="noopener">Ver planos do iPhone 17 Pro Max</a>`;
+  girarCores(document.getElementById('cmp'));
 }
 
 // ====== Página de um iPhone ======
@@ -621,7 +724,7 @@ function montarProduto(m){
     <div class="prod">
       <div class="foto-prod">
         ${m.tag ? `<span class="tag ${m.verde ? 'verde' : ''}">${h(m.tag)}</span>` : ''}
-        <img src="${foto(m)}" alt="${h(m.nome)}" width="612" height="760" fetchpriority="high">
+        <div class="cores-prod cores" data-t="${m.t}" data-nome="${h(m.nome)}">${pilha(m, true)}</div>
         <div class="nota">Foto ilustrativa · cor conforme disponibilidade</div>
       </div>
       <div class="info">
@@ -675,6 +778,7 @@ function montarProduto(m){
   </div>`;
   escolherPlano(48, false);
   observar(pag);
+  girarCores(pag);
 }
 function escolherPlano(meses, animar = true){
   const {m} = sel;
