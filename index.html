@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atacado Continental · iPhone por assinatura</title>
+<meta name="description" content="Assine seu iPhone, do 14 ao 17 Pro Max, pagando uma mensalidade fixa. Escolha o modelo e entre na lista de espera.">
+<meta name="theme-color" content="#060606">
+<meta property="og:title" content="iPhone por assinatura · Atacado Continental">
+<meta property="og:description" content="Do iPhone 14 ao 17 Pro Max com mensalidade fixa. Entre na lista de espera.">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060606;--card:#111111;--card2:#161616;--line:#242424;--line2:#333;
+  --txt:#f4f0e1;--mut:#9b9686;--dim:#5f5b4d;
+  --gold:#c9a227;--gold2:#f3d77e;--gold3:#8a6d12;--gold-soft:rgba(201,162,39,.12);
+  --gold-g:linear-gradient(135deg,#f6dd8c 0%,#c9a227 55%,#8a6d12 100%);
+  --green:#1fa463;--green2:#33e08c;--green-soft:rgba(51,224,140,.12);
+  --red:#ef5350;--red2:#ff8a86;--red-soft:rgba(239,83,80,.12);
+  --r:22px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--txt);font-family:'Manrope',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.travado{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+img,svg{display:block}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.dourado{background:var(--gold-g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:800;font-size:15px;transition:transform .25s var(--ease),box-shadow .25s,background .25s,border-color .25s}
+.btn-ouro{background:var(--gold-g);color:#1a1405;box-shadow:0 10px 30px -12px rgba(201,162,39,.7)}
+.btn-ouro:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(201,162,39,.85)}
+.btn-linha{border:1px solid var(--line2);background:#0d0d0d}
+.btn-linha:hover{border-color:var(--gold3);background:#121109}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--gold-g)}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:30;background:rgba(6,6,6,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #161616}
+.topo .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.marca{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}
+.marca img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid #2a2410}
+.marca small{display:block;font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.menu{display:flex;gap:6px;margin-left:auto}
+.menu a{padding:9px 14px;border-radius:999px;color:var(--mut);font-weight:700;font-size:14px;transition:color .2s,background .2s}
+.menu a:hover{color:var(--txt);background:#141414}
+.topo .btn{padding:11px 18px;font-size:14px}
+
+/* hero */
+.hero{position:relative;padding:72px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto 40%;height:620px;background:radial-gradient(closest-side,rgba(201,162,39,.16),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-.035em;margin:18px 0 18px;font-weight:800}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:520px}
+.hero .acoes{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 30px}
+.selos{display:flex;flex-wrap:wrap;gap:10px}
+.selo{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:#0c0c0c;font-size:13px;font-weight:700;color:#d8d2bd}
+.selo svg{width:16px;height:16px;color:var(--green2)}
+.vitrine{position:relative;height:460px}
+.vitrine .ph{position:absolute;top:50%;left:50%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));transition:transform .8s var(--ease)}
+.vitrine .ph svg{width:100%;height:auto}
+.vitrine .p1{width:200px;transform:translate(-115%,-46%) rotate(-12deg)}
+.vitrine .p2{width:230px;transform:translate(-50%,-52%);z-index:2}
+.vitrine .p3{width:200px;transform:translate(15%,-46%) rotate(12deg)}
+.vitrine:hover .p1{transform:translate(-125%,-48%) rotate(-15deg)}
+.vitrine:hover .p3{transform:translate(25%,-48%) rotate(15deg)}
+
+/* faixa de números */
+.faixa{border-top:1px solid #151515;border-bottom:1px solid #151515;background:#090909}
+.faixa .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:22px 0}
+.faixa b{display:block;font-size:22px;letter-spacing:-.02em}
+.faixa span{font-size:13px;color:var(--mut)}
+
+section.bloco{padding:80px 0 20px}
+.titulo{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.titulo h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;line-height:1.1;margin-top:10px}
+.titulo p{color:var(--mut);max-width:460px}
+
+/* filtros e grade */
+.filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chip{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#0d0d0d;font-weight:700;font-size:14px;color:#cfc9b4;transition:all .2s}
+.chip:hover{border-color:var(--line2);color:var(--txt)}
+.chip.on{background:var(--gold-g);color:#1a1405;border-color:transparent}
+.ordem{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px;font-weight:700}
+.ordem select{background:#0d0d0d;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:inherit;font-weight:700}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:left;transition:transform .35s var(--ease),border-color .3s,box-shadow .3s;animation:subir .6s var(--ease) both;animation-delay:calc(var(--i,0)*45ms)}
+.card:hover{transform:translateY(-4px);border-color:#3a3320;box-shadow:0 22px 44px -24px rgba(201,162,39,.55)}
+.card .foto{height:230px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:radial-gradient(closest-side,#1a1a1a,#0d0d0d);margin-bottom:16px}
+.card .foto svg{height:200px;width:auto;filter:drop-shadow(0 16px 20px rgba(0,0,0,.55));transition:transform .5s var(--ease)}
+.card:hover .foto svg{transform:translateY(-4px) rotate(-3deg)}
+.tag{position:absolute;top:14px;left:14px;z-index:1;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#1b170a;color:var(--gold2);border:1px solid #3a3115}
+.tag.verde{background:#0c1d14;color:var(--green2);border-color:#173a27}
+.card h3{font-size:19px;letter-spacing:-.02em}
+.card .caps{font-size:13px;color:var(--mut);margin-top:2px}
+.bolinhas{display:flex;gap:6px;margin:12px 0 14px}
+.bolinhas i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
+.card .preco{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.card .preco small{display:block;font-size:12px;color:var(--mut);font-weight:700}
+.card .preco b{font-size:24px;letter-spacing:-.03em}
+.card .preco b em{font-style:normal;font-size:13px;color:var(--mut);font-weight:700}
+.card .seta{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#17140a;border:1px solid #3a3115;color:var(--gold2);transition:background .25s,color .25s}
+.card:hover .seta{background:var(--gold-g);color:#1a1405}
+
+/* como funciona */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.passo{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.passo .n{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:var(--gold-g);color:#1a1405;margin-bottom:16px}
+.passo h3{font-size:17px;margin-bottom:6px}
+.passo p{color:var(--mut);font-size:14px}
+
+/* assinar x comprar */
+.compara{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lado{border-radius:var(--r);padding:26px;border:1px solid var(--line);background:var(--card)}
+.lado.bom{border-color:#3a3115;background:linear-gradient(180deg,#15120a,#0f0f0f)}
+.lado h3{font-size:20px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.lado ul{list-style:none;display:grid;gap:12px}
+.lado li{display:flex;gap:10px;align-items:flex-start;color:#d8d2bd}
+.lado li svg{flex:none;width:20px;height:20px;margin-top:1px}
+.lado.ruim li svg{color:var(--red2)}
+.lado.bom li svg{color:var(--green2)}
+
+/* dúvidas */
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 20px;transition:border-color .2s}
+.faq details[open]{border-color:#3a3115}
+.faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:800;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--gold2);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mut);padding:0 0 18px}
+
+.chamada{margin:80px auto 0;border-radius:28px;padding:44px;background:linear-gradient(135deg,#17130a,#0e0e0e 60%);border:1px solid #3a3115;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.chamada h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;line-height:1.15}
+.chamada p{color:var(--mut);margin-top:8px}
+
+footer{margin-top:70px;border-top:1px solid #151515;padding:30px 0 40px;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+
+/* janela do produto */
+.fundo{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.fundo.on{opacity:1;pointer-events:auto}
+.janela{position:relative;width:min(1000px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#0c0c0c;border:1px solid var(--line2);border-radius:28px;transform:translateY(20px) scale(.98);transition:transform .4s var(--ease)}
+.fundo.on .janela{transform:none}
+.fechar{position:absolute;top:14px;right:14px;z-index:3;width:42px;height:42px;border-radius:50%;background:#151515;border:1px solid var(--line2);display:grid;place-items:center}
+.fechar:hover{border-color:var(--gold3)}
+.prod{display:grid;grid-template-columns:.9fr 1.1fr}
+.prod .vis{padding:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(closest-side,#1b1b1b,#0c0c0c);border-right:1px solid #1a1a1a;min-height:520px}
+.prod .vis svg{height:390px;width:auto;filter:drop-shadow(0 28px 34px rgba(0,0,0,.65));animation:flutuar 5s ease-in-out infinite}
+.prod .vis .nome-cor{font-size:13px;color:var(--mut);font-weight:700}
+.prod .info{padding:34px 34px 30px}
+.prod h2{font-size:32px;letter-spacing:-.03em;line-height:1.1;margin:10px 0 8px}
+.prod .desc{color:var(--mut);font-size:14px;margin-bottom:22px}
+.grupo{margin-bottom:18px}
+.grupo .lbl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:9px;display:flex;justify-content:space-between}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.op{padding:10px 15px;border-radius:14px;border:1px solid var(--line2);background:#111;font-weight:800;font-size:14px;transition:all .2s}
+.op:hover{border-color:#4a4a4a}
+.op.on{border-color:var(--gold);background:#1b170a;color:var(--gold2);box-shadow:inset 0 0 0 1px var(--gold)}
+.op small{display:block;font-size:11px;color:var(--mut);font-weight:700}
+.op.on small{color:#c9b673}
+.cores{display:flex;gap:10px;flex-wrap:wrap}
+.cor{width:34px;height:34px;border-radius:50%;border:2px solid #0c0c0c;box-shadow:0 0 0 1px #3a3a3a;transition:box-shadow .2s,transform .2s}
+.cor:hover{transform:scale(1.08)}
+.cor.on{box-shadow:0 0 0 2px var(--gold)}
+.planos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.planos .op{text-align:center;padding:10px 6px}
+.caixa-preco{margin:22px 0 16px;padding:18px 20px;border-radius:20px;background:#121109;border:1px solid #3a3115;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.caixa-preco .v{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.caixa-preco .v em{font-style:normal;font-size:16px;color:var(--mut);font-weight:700;letter-spacing:0}
+.caixa-preco .s{font-size:13px;color:var(--mut);text-align:right}
+.caixa-preco .s b{color:var(--green2)}
+.btn-cheio{width:100%;padding:17px 22px;font-size:16px}
+.obs{font-size:12px;color:var(--dim);margin-top:10px;text-align:center}
+
+/* formulário */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .full{grid-column:1/-1}
+.campo label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.campo input,.campo textarea{width:100%;background:#0f0f0f;border:1px solid var(--line2);border-radius:14px;padding:13px 14px;color:var(--txt);font:inherit;font-size:15px;transition:border-color .2s,box-shadow .2s}
+.campo textarea{min-height:76px;resize:vertical}
+.campo input:focus,.campo textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+.campo.erro input{border-color:var(--red)}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#cfc9b4;cursor:pointer}
+.aceite input{margin-top:3px;width:18px;height:18px;accent-color:var(--gold)}
+.resumo{display:flex;gap:14px;align-items:center;padding:14px;border-radius:18px;background:#111;border:1px solid var(--line);margin:4px 0 18px}
+.resumo svg{height:74px;width:auto}
+.resumo b{display:block}
+.resumo span{font-size:13px;color:var(--mut)}
+.msg-erro{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--red-soft);border:1px solid rgba(239,83,80,.35);color:var(--red2);font-size:14px}
+.msg-erro.on{display:block}
+.voltar{color:var(--mut);font-weight:700;font-size:14px;display:flex;width:max-content;gap:6px;align-items:center;margin-bottom:14px}
+.voltar:hover{color:var(--txt)}
+.ok{text-align:center;padding:50px 34px}
+.ok .icone{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--green-soft);border:1px solid rgba(51,224,140,.35);color:var(--green2);animation:pulo .6s var(--ease)}
+.ok h2{font-size:28px;letter-spacing:-.03em;margin-bottom:10px}
+.ok p{color:var(--mut);max-width:460px;margin:0 auto 22px}
+.isca{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+@keyframes subir{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulo{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rev.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .vitrine{height:340px;order:-1}
+  .vitrine .p1,.vitrine .p3{width:150px}
+  .vitrine .p2{width:175px}
+  .passos{grid-template-columns:1fr 1fr}
+  .prod{grid-template-columns:1fr}
+  .prod .vis{min-height:0;border-right:0;border-bottom:1px solid #1a1a1a;padding:26px}
+  .prod .vis svg{height:250px}
+}
+.so-cel{display:none}
+@media (max-width:720px){
+  .so-pc{display:none}
+  .so-cel{display:inline}
+  .topo .btn{white-space:nowrap;padding:11px 16px;font-size:14px}
+  .menu{display:none}
+  .topo .btn{margin-left:auto}
+  .hero{padding:36px 0 24px}
+  .hero p.lead{font-size:16px}
+  .faixa .wrap{grid-template-columns:1fr 1fr;gap:16px}
+  section.bloco{padding:60px 0 10px}
+  .compara{grid-template-columns:1fr}
+  .passos{grid-template-columns:1fr;gap:12px}
+  .ordem{margin-left:0;width:100%}
+  .ordem select{flex:1}
+  .grade{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:12px;border-radius:18px}
+  .card .foto{height:170px;margin-bottom:12px}
+  .card .foto svg{height:148px}
+  .card h3{font-size:16px}
+  .card .preco b{font-size:19px}
+  .card .seta{display:none}
+  .tag{top:10px;left:10px;font-size:10px;padding:4px 8px}
+  .fundo{padding:0;align-items:flex-end}
+  .janela{max-height:94vh;border-radius:26px 26px 0 0}
+  .prod .info{padding:24px 20px 26px}
+  .prod h2{font-size:26px}
+  .planos{grid-template-columns:repeat(2,1fr)}
+  .caixa-preco .v{font-size:34px}
+  .form{grid-template-columns:1fr}
+  .chamada{padding:28px}
+}
+@media (max-width:380px){
+  .marca small{display:none}
+  .topo .btn{padding:10px 14px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img src="logo.png" alt=""><div>Atacado Continental<small>iPhone por assinatura</small></div></a>
+    <nav class="menu">
+      <a href="#iphones">iPhones</a>
+      <a href="#como">Como funciona</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-ouro" href="#iphones"><span class="so-pc">Escolher meu iPhone</span><span class="so-cel">Ver iPhones</span></a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Assinatura de iPhone</span>
+        <h1>Seu iPhone novo, <span class="dourado">pagando por mês.</span></h1>
+        <p class="lead">Do iPhone 14 ao 17 Pro Max. Escolha o modelo e o plano, veja na hora quanto fica a mensalidade e garanta seu lugar na lista de espera.</p>
+        <div class="acoes">
+          <a class="btn btn-ouro" href="#iphones">Ver os iPhones</a>
+          <a class="btn btn-linha" href="#como">Como funciona</a>
+        </div>
+        <div class="selos">
+          <span class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mensalidade fixa</span>
+          <span class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Não prende o limite do cartão</span>
+          <span class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Atendimento pelo WhatsApp</span>
+        </div>
+      </div>
+      <div class="vitrine" id="vitrine" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="faixa">
+    <div class="wrap" id="faixa"></div>
+  </div>
+
+  <section class="bloco" id="iphones">
+    <div class="wrap">
+      <div class="titulo rev">
+        <div><span class="eyebrow">Catálogo</span><h2>Escolha seu iPhone</h2></div>
+        <p>Toque no modelo para escolher capacidade, cor e plano. O valor da mensalidade aparece na hora.</p>
+      </div>
+      <div class="filtros" id="filtros"></div>
+      <div class="grade" id="grade"></div>
+    </div>
+  </section>
+
+  <section class="bloco" id="como">
+    <div class="wrap">
+      <div class="titulo rev"><div><span class="eyebrow">Passo a passo</span><h2>Como funciona</h2></div></div>
+      <div class="passos">
+        <div class="passo rev"><div class="n">1</div><h3>Escolha o iPhone</h3><p>Modelo, capacidade, cor e o plano de 1 a 4 anos. Quanto maior o plano, menor a mensalidade.</p></div>
+        <div class="passo rev"><div class="n">2</div><h3>Entre na lista</h3><p>Deixe seu nome, WhatsApp e CPF. É grátis e não obriga a nada.</p></div>
+        <div class="passo rev"><div class="n">3</div><h3>A gente te chama</h3><p>Quando o seu iPhone estiver disponível, entramos em contato para confirmar os dados.</p></div>
+        <div class="passo rev"><div class="n">4</div><h3>Use e pague por mês</h3><p>Você fica com o iPhone e paga a mensalidade combinada, todo mês, pelo tempo do plano.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="wrap">
+      <div class="titulo rev"><div><span class="eyebrow">Compare</span><h2>Assinar ou comprar?</h2></div></div>
+      <div class="compara">
+        <div class="lado ruim rev">
+          <h3>Comprar o iPhone</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Paga tudo de uma vez ou prende o limite do cartão</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Parcelas longas com juros</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>O aparelho perde valor todo ano</li>
+          </ul>
+        </div>
+        <div class="lado bom rev">
+          <h3><span class="dourado">Assinar</span> com a Atacado Continental</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mensalidade fixa que cabe no bolso</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Não prende o limite do cartão</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Você escolhe o plano: de 1 a 4 anos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="duvidas">
+    <div class="wrap">
+      <div class="titulo rev"><div><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes</h2></div></div>
+      <div class="faq">
+        <details class="rev"><summary>O que é a assinatura de iPhone?</summary><p>Você usa o iPhone pagando uma mensalidade fixa, pelo tempo do plano que escolher (de 1 a 4 anos), sem precisar pagar o aparelho todo de uma vez.</p></details>
+        <details class="rev"><summary>Por que lista de espera?</summary><p>Os aparelhos chegam aos poucos. Quem está na lista é chamado primeiro, na ordem do cadastro, assim que o modelo escolhido estiver disponível.</p></details>
+        <details class="rev"><summary>Preciso pagar para entrar na lista?</summary><p>Não. Entrar na lista é grátis e não obriga você a nada. Só confirmamos a assinatura quando conversarmos com você.</p></details>
+        <details class="rev"><summary>Por que o plano maior tem mensalidade menor?</summary><p>No plano mais longo o valor do aparelho se divide em mais meses, então cada mensalidade fica mais barata.</p></details>
+        <details class="rev"><summary>Como vou pagar?</summary><p>Todo mês, pelo link de pagamento ou Pix que enviamos no seu WhatsApp.</p></details>
+        <details class="rev"><summary>Os valores podem mudar?</summary><p>Os valores do site são de referência e dependem da disponibilidade do modelo. O valor final é confirmado com você antes de fechar.</p></details>
+      </div>
+      <div class="chamada rev">
+        <div><h2>Já sabe qual iPhone quer?</h2><p>Escolha agora e entre na lista de espera em menos de um minuto.</p></div>
+        <a class="btn btn-ouro" href="#iphones">Escolher meu iPhone</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="marca"><img src="logo.png" alt=""><div>Atacado Continental<small>iPhone por assinatura</small></div></div>
+    <div>Valores de referência, sujeitos à disponibilidade. As imagens são ilustrações. © <span id="ano"></span></div>
+  </div>
+</footer>
+
+<div class="fundo" id="fundo" role="dialog" aria-modal="true" aria-label="Detalhes do iPhone">
+  <div class="janela" id="janela"></div>
+</div>
+
+<script>
+'use strict';
+// ====== Lista de espera no Supabase (chave pública; a tabela só aceita cadastro) ======
+const SUPABASE_URL = 'https://mgqsdhwzuwelavptfnyw.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_koeQ9AdywVIT_Y3_SGPKmQ_cMJyEPvF';
+
+// ====== Catálogo ======
+// Mensalidade no plano mês a mês. "exato" = valores copiados da referência; o resto segue a mesma lógica:
+// preço de 1 ano na menor capacidade, + "passo" por capacidade acima, e desconto por plano mais longo.
+const PLANOS = [12, 24, 36, 48];
+const FATOR = {12: 1, 24: .93, 36: .81, 48: .78};
+const C = {
+  meianoite: ['Meia-noite', '#1f242b'], estelar: ['Estelar', '#efe9df'], roxo14: ['Roxo', '#bdb3d6'], azul14: ['Azul', '#a9c3da'], vermelho: ['Vermelho', '#b8122c'], amarelo14: ['Amarelo', '#f3e29b'],
+  roxoprof: ['Roxo-profundo', '#4d4556'], dourado: ['Dourado', '#f1e1bf'], prateado: ['Prateado', '#e4e4e0'], pretoesp: ['Preto-espacial', '#3f3d3c'],
+  preto: ['Preto', '#34363a'], azul15: ['Azul', '#d3dde6'], verde15: ['Verde', '#d7e3d0'], amarelo15: ['Amarelo', '#f2e8c2'], rosa15: ['Rosa', '#f2d6da'],
+  tnatural: ['Titânio natural', '#bdb6aa'], tazul: ['Titânio azul', '#424a5b'], tbranco: ['Titânio branco', '#e8e6e1'], tpreto: ['Titânio preto', '#3b3b3e'], tdeserto: ['Titânio-deserto', '#c6aa8e'],
+  branco: ['Branco', '#f1f1ee'], rosa16: ['Rosa', '#f0c4d5'], verdeac: ['Verde-acinzentado', '#b6cec6'], ultramar: ['Ultramarino', '#8e9de6'],
+  lavanda: ['Lavanda', '#d6cae7'], salvia: ['Sálvia', '#c3ceb2'], azulnevoa: ['Azul-névoa', '#b6c6d8'],
+  azulceu: ['Azul-céu', '#cfe0ef'], douradoclaro: ['Dourado-claro', '#ecdbbd'], branconuvem: ['Branco-nuvem', '#f5f5f3'],
+  laranja: ['Laranja-cósmico', '#de6a2b'], azulint: ['Azul-intenso', '#2f3b57'], prata17: ['Prateado', '#dedfde']
+};
+const MODELOS = [
+  {id: 'iphone-17-pro-max', nome: 'iPhone 17 Pro Max', serie: 17, cam: 'plato', caps: ['256', '512', '1TB', '2TB'], base: 689.9, passo: 60, tag: 'Lançamento',
+    cores: ['laranja', 'azulint', 'prata17'], desc: 'Chip A19 Pro, a maior bateria já colocada em um iPhone e zoom óptico de até 8x. Tela de 6,9".',
+    exato: {'512': {12: 750.4, 24: 712.4, 36: 636.4, 48: 617.4}}},
+  {id: 'iphone-17-pro', nome: 'iPhone 17 Pro', serie: 17, cam: 'plato', caps: ['256', '512', '1TB'], base: 639.9, passo: 60, tag: 'Lançamento',
+    cores: ['laranja', 'azulint', 'prata17'], desc: 'Chip A19 Pro, corpo em alumínio, três câmeras de 48 MP e zoom óptico de até 8x. Tela de 6,3".',
+    exato: {'512': {12: 702.9}}},
+  {id: 'iphone-air', nome: 'iPhone Air', serie: 17, cam: 'air', caps: ['256', '512', '1TB'], base: 589.9, passo: 60, tag: 'Lançamento',
+    cores: ['azulceu', 'douradoclaro', 'branconuvem', 'pretoesp'], desc: 'O iPhone mais fino já feito, com 5,6 mm, chip A19 Pro e tela de 6,5".'},
+  {id: 'iphone-17', nome: 'iPhone 17', serie: 17, cam: 'duo-v', caps: ['256', '512'], base: 528.9, passo: 50, tag: 'Lançamento',
+    cores: ['lavanda', 'salvia', 'azulnevoa', 'branco', 'preto'], desc: 'Chip A19, tela de 6,3" com ProMotion de 120 Hz e câmera frontal Center Stage.',
+    exato: {'256': {12: 528.9, 24: 483.9, 36: 414.9, 48: 394.9}}},
+  {id: 'iphone-16-pro-max', nome: 'iPhone 16 Pro Max', serie: 16, cam: 'pro', caps: ['256', '512', '1TB'], base: 659.9, passo: 60,
+    cores: ['tdeserto', 'tnatural', 'tbranco', 'tpreto'], desc: 'Chip A18 Pro, titânio, Controle da Câmera e zoom óptico de 5x. Tela de 6,9".'},
+  {id: 'iphone-16-pro', nome: 'iPhone 16 Pro', serie: 16, cam: 'pro', caps: ['128', '256', '512', '1TB'], base: 599.9, passo: 60,
+    cores: ['tdeserto', 'tnatural', 'tbranco', 'tpreto'], desc: 'Chip A18 Pro, titânio, Controle da Câmera e zoom óptico de 5x. Tela de 6,3".'},
+  {id: 'iphone-16-plus', nome: 'iPhone 16 Plus', serie: 16, cam: 'duo-v', caps: ['128', '256', '512'], base: 469.9, passo: 40,
+    cores: ['ultramar', 'verdeac', 'rosa16', 'branco', 'preto'], desc: 'Chip A18, Controle da Câmera e câmera de 48 MP. Tela grande de 6,7".'},
+  {id: 'iphone-16', nome: 'iPhone 16', serie: 16, cam: 'duo-v', caps: ['128', '256', '512'], base: 398.9, passo: 40, tag: 'Mais procurado', tagVerde: true,
+    cores: ['ultramar', 'verdeac', 'rosa16', 'branco', 'preto'], desc: 'Chip A18, Controle da Câmera e câmera de 48 MP. Tela de 6,1".',
+    exato: {'128': {12: 398.9, 24: 379.9, 36: 341.9, 48: 332.4}}},
+  {id: 'iphone-16e', nome: 'iPhone 16e', serie: 16, cam: 'uma', caps: ['128', '256', '512'], base: 369.9, passo: 40,
+    cores: ['preto', 'branco'], desc: 'Chip A18, câmera de 48 MP e bateria de longa duração. Tela de 6,1".'},
+  {id: 'iphone-15-pro-max', nome: 'iPhone 15 Pro Max', serie: 15, cam: 'pro', caps: ['256', '512', '1TB'], base: 629.9, passo: 60,
+    cores: ['tnatural', 'tazul', 'tbranco', 'tpreto'], desc: 'Titânio, chip A17 Pro, botão de Ação e zoom óptico de 5x. Tela de 6,7".'},
+  {id: 'iphone-15-pro', nome: 'iPhone 15 Pro', serie: 15, cam: 'pro', caps: ['128', '256', '512', '1TB'], base: 568.9, passo: 50,
+    cores: ['tnatural', 'tazul', 'tbranco', 'tpreto'], desc: 'Titânio, chip A17 Pro, botão de Ação e USB-C. Tela de 6,1".',
+    exato: {'128': {12: 568.9, 24: 521.9, 36: 444.9, 48: 429.9}}},
+  {id: 'iphone-15-plus', nome: 'iPhone 15 Plus', serie: 15, cam: 'duo-d', caps: ['128', '256', '512'], base: 459.9, passo: 40,
+    cores: ['rosa15', 'amarelo15', 'verde15', 'azul15', 'preto'], desc: 'Dynamic Island, câmera de 48 MP e USB-C. Tela grande de 6,7".'},
+  {id: 'iphone-15', nome: 'iPhone 15', serie: 15, cam: 'duo-d', caps: ['128', '256', '512'], base: 436.9, passo: 40,
+    cores: ['rosa15', 'amarelo15', 'verde15', 'azul15', 'preto'], desc: 'Dynamic Island, câmera de 48 MP e USB-C. Tela de 6,1".',
+    exato: {'128': {12: 436.9, 24: 395.9, 36: 339.9, 48: 324.9}}},
+  {id: 'iphone-14-pro-max', nome: 'iPhone 14 Pro Max', serie: 14, cam: 'pro', caps: ['128', '256', '512', '1TB'], base: 509.9, passo: 50,
+    cores: ['roxoprof', 'dourado', 'prateado', 'pretoesp'], desc: 'Chip A16 Bionic, Dynamic Island e câmera de 48 MP. Tela de 6,7".'},
+  {id: 'iphone-14-pro', nome: 'iPhone 14 Pro', serie: 14, cam: 'pro', caps: ['128', '256', '512', '1TB'], base: 469.9, passo: 50,
+    cores: ['roxoprof', 'dourado', 'prateado', 'pretoesp'], desc: 'Chip A16 Bionic, Dynamic Island e câmera de 48 MP. Tela de 6,1".'},
+  {id: 'iphone-14-plus', nome: 'iPhone 14 Plus', serie: 14, cam: 'duo-d', caps: ['128', '256', '512'], base: 389.9, passo: 40,
+    cores: ['roxo14', 'azul14', 'meianoite', 'estelar', 'vermelho', 'amarelo14'], desc: 'Chip A15 Bionic, câmera dupla e bateria para o dia todo. Tela de 6,7".'},
+  {id: 'iphone-14', nome: 'iPhone 14', serie: 14, cam: 'duo-d', caps: ['128'], base: 257, passo: 40, tag: 'Menor preço', tagVerde: true,
+    cores: ['roxo14', 'azul14', 'meianoite', 'estelar', 'vermelho', 'amarelo14'], desc: 'Chip A15 Bionic, câmera dupla de 12 MP e tela de 6,1".',
+    exato: {'128': {12: 257, 24: 247, 36: 237, 48: 227}}}   // preço da loja: R$ 257 em 12 meses e R$ 10 a menos a cada plano maior
+];
+MODELOS.forEach((m, i) => m.ordem = i);
+
+const fim90 = v => Math.round((v - 9.9) / 10) * 10 + 9.9;
+function preco(m, cap, meses){
+  const ex = m.exato?.[cap]?.[meses];
+  if (ex != null) return ex;
+  return fim90((m.base + m.caps.indexOf(cap) * m.passo) * FATOR[meses]);
+}
+const aPartir = m => Math.min(...m.caps.flatMap(c => PLANOS.map(p => preco(m, c, p))));
+const brl = v => v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+const capTxt = c => /TB$/.test(c) ? c : c + ' GB';
+const anosTxt = n => n === 12 ? '1 ano' : (n / 12) + ' anos';
+const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+
+// ====== Desenho do iPhone (ilustração própria, vista de trás) ======
+function tom(hex, f){
+  const n = parseInt(hex.slice(1), 16);
+  const ch = s => Math.max(0, Math.min(255, Math.round(f < 0 ? s * (1 + f) : s + (255 - s) * f)));
+  return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(ch).map(x => x.toString(16).padStart(2, '0')).join('');
+}
+let uidSvg = 0;
+function lente(x, y, r, aro){
+  return `<circle cx="${x}" cy="${y}" r="${r + 3}" fill="${aro}"/><circle cx="${x}" cy="${y}" r="${r}" fill="#0b0d12"/>
+    <circle cx="${x}" cy="${y}" r="${r * .62}" fill="#1a2132"/><circle cx="${x}" cy="${y}" r="${r * .3}" fill="#0a0c10"/>
+    <circle cx="${x - r * .32}" cy="${y - r * .32}" r="${r * .16}" fill="#7f8aa6" opacity=".55"/>`;
+}
+function svgIphone(m, corHex){
+  const k = ++uidSvg, cor = corHex, esc = tom(cor, -.28), cl = tom(cor, .18), aro = tom(cor, -.16);
+  const claro = parseInt(cor.slice(1, 3), 16) > 200;
+  let cam = '';
+  if (m.cam === 'duo-d'){
+    cam = `<rect x="34" y="34" width="74" height="74" rx="20" fill="${tom(cor, -.06)}" stroke="${esc}" stroke-opacity=".35"/>${lente(56, 56, 13, aro)}${lente(86, 86, 13, aro)}<circle cx="88" cy="53" r="4" fill="#f3e7b5" opacity=".8"/>`;
+  } else if (m.cam === 'duo-v'){
+    cam = `<rect x="38" y="32" width="46" height="88" rx="23" fill="${tom(cor, -.06)}" stroke="${esc}" stroke-opacity=".35"/>${lente(61, 55, 13, aro)}${lente(61, 97, 13, aro)}<circle cx="94" cy="52" r="4" fill="#f3e7b5" opacity=".8"/>`;
+  } else if (m.cam === 'uma'){
+    cam = `${lente(58, 56, 14, aro)}<circle cx="84" cy="46" r="4" fill="#f3e7b5" opacity=".8"/>`;
+  } else if (m.cam === 'pro'){
+    cam = `<rect x="30" y="30" width="92" height="92" rx="24" fill="${tom(cor, -.1)}" stroke="${esc}" stroke-opacity=".4"/>${lente(56, 55, 14, aro)}${lente(56, 97, 14, aro)}${lente(95, 76, 14, aro)}<circle cx="97" cy="45" r="4" fill="#f3e7b5" opacity=".8"/><circle cx="97" cy="106" r="5" fill="#0d0d0f"/>`;
+  } else if (m.cam === 'plato'){
+    cam = `<rect x="20" y="24" width="160" height="96" rx="26" fill="${tom(cor, -.12)}" stroke="${esc}" stroke-opacity=".4"/>${lente(52, 50, 14, aro)}${lente(52, 92, 14, aro)}${lente(90, 71, 14, aro)}<circle cx="148" cy="52" r="5" fill="#f3e7b5" opacity=".8"/><circle cx="148" cy="88" r="5" fill="#0d0d0f"/>`;
+  } else if (m.cam === 'air'){
+    cam = `<rect x="20" y="26" width="160" height="58" rx="29" fill="${tom(cor, -.1)}" stroke="${esc}" stroke-opacity=".4"/>${lente(52, 55, 15, aro)}<circle cx="96" cy="55" r="5" fill="#0d0d0f"/><circle cx="118" cy="55" r="4" fill="#f3e7b5" opacity=".8"/>`;
+  }
+  return `<svg viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do ${h(m.nome)}">
+    <defs><linearGradient id="g${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${cl}"/><stop offset=".55" stop-color="${cor}"/><stop offset="1" stop-color="${tom(cor, -.12)}"/></linearGradient>
+    <linearGradient id="b${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${esc}"/><stop offset=".5" stop-color="${tom(cor, .1)}"/><stop offset="1" stop-color="${esc}"/></linearGradient></defs>
+    <rect x="8" y="6" width="184" height="388" rx="40" fill="url(#b${k})"/>
+    <rect x="12" y="10" width="176" height="380" rx="36" fill="url(#g${k})"/>
+    <path d="M12 140 Q100 120 188 60 L188 46 Q188 10 152 10 L48 10 Q12 10 12 46Z" fill="#fff" opacity="${claro ? .1 : .06}"/>
+    <rect x="5" y="96" width="4" height="26" rx="2" fill="${esc}"/><rect x="5" y="132" width="4" height="40" rx="2" fill="${esc}"/><rect x="191" y="140" width="4" height="56" rx="2" fill="${esc}"/>
+    ${cam}
+  </svg>`;
+}
+
+// ====== Página ======
+const estado = {serie: 'todos', ordem: 'novos'};
+const SERIES = [['todos', 'Todos'], [17, 'iPhone 17'], [16, 'iPhone 16'], [15, 'iPhone 15'], [14, 'iPhone 14']];
+
+function cardHtml(m, i){
+  const cor = C[m.cores[0]][1];
+  return `<button class="card" style="--i:${i}" data-abrir="${m.id}" aria-label="Ver planos do ${h(m.nome)}">
+    ${m.tag ? `<span class="tag ${m.tagVerde ? 'verde' : ''}">${h(m.tag)}</span>` : ''}
+    <div class="foto">${svgIphone(m, cor)}</div>
+    <h3>${h(m.nome)}</h3>
+    <div class="caps">${m.caps.map(capTxt).join(' · ')}</div>
+    <div class="bolinhas">${m.cores.map(c => `<i style="background:${C[c][1]}" title="${h(C[c][0])}"></i>`).join('')}</div>
+    <div class="preco"><div><small>a partir de</small><b>${brl(aPartir(m))}<em>/mês</em></b></div>
+      <span class="seta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </button>`;
+}
+function desenharGrade(){
+  let lista = MODELOS.filter(m => estado.serie === 'todos' || m.serie === estado.serie);
+  if (estado.ordem === 'menor') lista = lista.slice().sort((a, b) => aPartir(a) - aPartir(b));
+  else if (estado.ordem === 'maior') lista = lista.slice().sort((a, b) => aPartir(b) - aPartir(a));
+  else lista = lista.slice().sort((a, b) => a.ordem - b.ordem);
+  document.getElementById('grade').innerHTML = lista.map(cardHtml).join('');
+  document.getElementById('filtros').innerHTML = SERIES.map(([k, l]) => `<button class="chip ${estado.serie === k ? 'on' : ''}" data-serie="${k}">${l}</button>`).join('') +
+    `<label class="ordem">Ordenar <select id="ordem"><option value="novos">Mais novos</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></label>`;
+  document.getElementById('ordem').value = estado.ordem;
+}
+
+// ====== Janela do produto ======
+let sel = null;
+function abrir(id, empurrar = true){
+  const m = MODELOS.find(x => x.id === id);
+  if (!m) return;
+  sel = {m, cap: m.caps[0], cor: m.cores[0], meses: 48, passo: 'escolher'};
+  desenharJanela();
+  document.getElementById('fundo').classList.add('on');
+  document.body.classList.add('travado');
+  if (empurrar && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+  setTimeout(() => document.querySelector('#janela .fechar')?.focus(), 50);
+}
+function fechar(voltar = true){
+  document.getElementById('fundo').classList.remove('on');
+  document.body.classList.remove('travado');
+  sel = null;
+  if (voltar && MODELOS.some(m => '#' + m.id === location.hash)) history.pushState(null, '', location.pathname + location.search + '#iphones');
+}
+const X = `<button class="fechar" data-fechar aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`;
+
+function desenharJanela(){
+  const j = document.getElementById('janela');
+  if (!sel) return;
+  const {m} = sel;
+  const cor = C[sel.cor];
+  const valor = preco(m, sel.cap, sel.meses);
+  const v12 = preco(m, sel.cap, 12);
+  if (sel.passo === 'ok'){
+    j.innerHTML = `${X}<div class="ok">
+      <div class="icone"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2>Cadastro recebido, ${h(sel.primeiroNome)}!</h2>
+      <p>Você está na lista de espera do <b style="color:var(--txt)">${h(m.nome)} ${h(capTxt(sel.cap))}</b>. A nossa equipe vai entrar em contato com você pelo WhatsApp em breve.</p>
+      <button class="btn btn-ouro" data-fechar>Ver outros iPhones</button>
+    </div>`;
+    return;
+  }
+  if (sel.passo === 'form'){
+    j.innerHTML = `${X}<div class="prod"><div class="vis">${svgIphone(m, cor[1])}<div class="nome-cor">${h(cor[0])}</div></div>
+    <div class="info">
+      <button class="voltar" data-voltar><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Trocar opções</button>
+      <span class="eyebrow">Lista de espera</span>
+      <h2>Garanta seu ${h(m.nome)}</h2>
+      <div class="resumo">${svgIphone(m, cor[1])}<div><b>${h(m.nome)} · ${h(capTxt(sel.cap))} · ${h(cor[0])}</b><span>Plano de ${anosTxt(sel.meses)} · ${brl(valor)}/mês</span></div></div>
+      <form class="form" id="form-espera" novalidate>
+        <div class="campo full"><label for="f-nome">Seu nome completo</label><input id="f-nome" name="nome" autocomplete="name" maxlength="120" required></div>
+        <div class="campo"><label for="f-tel">WhatsApp com DDD</label><input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" maxlength="16" required></div>
+        <div class="campo"><label for="f-cpf">CPF</label><input id="f-cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" required></div>
+        <input class="isca" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="aceite full"><input type="checkbox" id="f-aceite" required><span>Autorizo a Atacado Continental a guardar meus dados e entrar em contato comigo pelo WhatsApp sobre a assinatura.</span></label>
+        <div class="full"><button class="btn btn-ouro btn-cheio" type="submit" id="f-enviar">Entrar na lista de espera</button>
+        <div class="msg-erro" id="f-erro"></div>
+        <div class="obs">Não cobramos nada agora.</div></div>
+      </form>
+    </div></div>`;
+    setTimeout(() => document.getElementById('f-nome')?.focus(), 60);
+    return;
+  }
+  j.innerHTML = `${X}<div class="prod">
+    <div class="vis">${svgIphone(m, cor[1])}<div class="nome-cor">${h(cor[0])}</div></div>
+    <div class="info">
+      ${m.tag ? `<span class="eyebrow">${h(m.tag)}</span>` : '<span class="eyebrow">Assinatura</span>'}
+      <h2>${h(m.nome)}</h2>
+      <p class="desc">${h(m.desc)}</p>
+      <div class="grupo"><div class="lbl">Armazenamento</div>
+        <div class="opcoes">${m.caps.map(c => `<button class="op ${c === sel.cap ? 'on' : ''}" data-cap="${c}">${capTxt(c)}<small>${brl(preco(m, c, sel.meses))}/mês</small></button>`).join('')}</div></div>
+      <div class="grupo"><div class="lbl">Cor <span style="text-transform:none;letter-spacing:0;color:var(--txt)">${h(cor[0])}</span></div>
+        <div class="cores">${m.cores.map(c => `<button class="cor ${c === sel.cor ? 'on' : ''}" data-cor="${c}" style="background:${C[c][1]}" aria-label="${h(C[c][0])}" title="${h(C[c][0])}"></button>`).join('')}</div></div>
+      <div class="grupo"><div class="lbl">Plano (fidelidade)</div>
+        <div class="planos">${PLANOS.map(p => `<button class="op ${p === sel.meses ? 'on' : ''}" data-meses="${p}">${anosTxt(p)}<small>${brl(preco(m, sel.cap, p))}</small></button>`).join('')}</div></div>
+      <div class="caixa-preco">
+        <div><div class="v">${brl(valor)}<em>/mês</em></div></div>
+        <div class="s">Plano de ${sel.meses} meses<br>${sel.meses > 12 && v12 > valor ? `<b>${brl(v12 - valor)} a menos por mês</b> que o plano de 1 ano` : 'Menor compromisso'}</div>
+      </div>
+      <button class="btn btn-ouro btn-cheio" data-assinar>Assinar agora · lista de espera</button>
+      <div class="obs">Você entra na lista de espera e a gente te chama no WhatsApp. Não cobramos nada agora.</div>
+    </div>
+  </div>`;
+}
+
+function soDigitos(s){ return String(s || '').replace(/\D/g, ''); }
+function mascaraTel(v){
+  const d = soDigitos(v).slice(0, 11);
+  if (d.length <= 2) return d.length ? `(${d}` : '';
+  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+}
+function mascaraCpf(v){
+  const d = soDigitos(v).slice(0, 11);
+  return d.replace(/^(\d{3})(\d)/, '$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2');
+}
+function cpfValido(v){
+  const d = soDigitos(v);
+  if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+  const dv = n => { let s = 0; for (let i = 0; i < n; i++) s += Number(d[i]) * (n + 1 - i); const r = (s * 10) % 11; return r === 10 ? 0 : r; };
+  return dv(9) === Number(d[9]) && dv(10) === Number(d[10]);
+}
+function origem(){
+  const q = new URLSearchParams(location.search).get('origem');
+  if (q) return q.replace(/[^\w-]/g, '').slice(0, 40) || 'site';
+  return /instagram/i.test(document.referrer) ? 'instagram' : 'site';
+}
+async function enviar(form){
+  const erro = document.getElementById('f-erro');
+  const mostrar = t => { erro.textContent = t; erro.classList.add('on'); };
+  erro.classList.remove('on');
+  form.querySelectorAll('.campo').forEach(c => c.classList.remove('erro'));
+  const d = Object.fromEntries(new FormData(form));
+  if (d.site) return;   // robô preencheu o campo escondido
+  const nome = String(d.nome || '').trim().replace(/\s+/g, ' ');
+  let tel = soDigitos(d.telefone);
+  if (tel.length > 11 && tel.startsWith('55')) tel = tel.slice(2);
+  const cpf = soDigitos(d.cpf);
+  if (nome.length < 2){ document.getElementById('f-nome').parentElement.classList.add('erro'); return mostrar('Escreva seu nome.'); }
+  if (tel.length < 10 || tel.length > 11){ document.getElementById('f-tel').parentElement.classList.add('erro'); return mostrar('Confira o WhatsApp: DDD + número, como (11) 91234-5678.'); }
+  if (!cpfValido(cpf)){ document.getElementById('f-cpf').parentElement.classList.add('erro'); return mostrar('Confira o CPF: tem algum número errado.'); }
+  if (!document.getElementById('f-aceite').checked) return mostrar('Marque a autorização para podermos entrar em contato pelo WhatsApp.');
+  const btn = document.getElementById('f-enviar');
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  const {m} = sel;
+  const corpo = {
+    nome, telefone: tel, cpf,
+    modelo: m.nome, capacidade: capTxt(sel.cap), cor: C[sel.cor][0], prazo_meses: sel.meses,
+    mensalidade: preco(m, sel.cap, sel.meses), origem: origem()
+  };
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/lista_espera', {
+      method: 'POST',
+      headers: {apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
+      body: JSON.stringify(corpo)
+    });
+    if (!r.ok) throw new Error('status ' + r.status);
+    sel.primeiroNome = nome.split(' ')[0];
+    sel.passo = 'ok';
+    desenharJanela();
+  } catch (e){
+    btn.disabled = false; btn.textContent = 'Entrar na lista de espera';
+    mostrar('Não consegui enviar agora. Confira sua internet e tente de novo.');
+  }
+}
+
+// ====== Eventos ======
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-abrir],[data-serie],[data-fechar],[data-cap],[data-cor],[data-meses],[data-assinar],[data-voltar]');
+  if (!t){ if (e.target.id === 'fundo') fechar(); return; }
+  const ds = t.dataset;
+  if (ds.abrir) return abrir(ds.abrir);
+  if (ds.serie){ estado.serie = ds.serie === 'todos' ? 'todos' : Number(ds.serie); return desenharGrade(); }
+  if ('fechar' in ds) return fechar();
+  if (!sel) return;
+  if (ds.cap) sel.cap = ds.cap;
+  else if (ds.cor) sel.cor = ds.cor;
+  else if (ds.meses) sel.meses = Number(ds.meses);
+  else if ('assinar' in ds) sel.passo = 'form';
+  else if ('voltar' in ds) sel.passo = 'escolher';
+  const rolagem = document.getElementById('janela').scrollTop;
+  desenharJanela();
+  if (sel.passo === 'escolher') document.getElementById('janela').scrollTop = rolagem;
+  else document.getElementById('janela').scrollTop = 0;
+});
+document.addEventListener('change', e => { if (e.target.id === 'ordem'){ estado.ordem = e.target.value; desenharGrade(); } });
+document.addEventListener('input', e => {
+  if (e.target.id === 'f-tel') e.target.value = mascaraTel(e.target.value);
+  if (e.target.id === 'f-cpf') e.target.value = mascaraCpf(e.target.value);
+});
+document.addEventListener('submit', e => { if (e.target.id === 'form-espera'){ e.preventDefault(); enviar(e.target); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel) fechar(); });
+function pelaUrl(){
+  const id = location.hash.slice(1);
+  if (MODELOS.some(m => m.id === id)) abrir(id, false);
+  else if (sel) fechar(false);
+}
+window.addEventListener('popstate', pelaUrl);
+
+// ====== Início ======
+(function iniciar(){
+  document.getElementById('ano').textContent = new Date().getFullYear();
+  const v = [['iphone-17', 'lavanda', 'p1'], ['iphone-17-pro-max', 'laranja', 'p2'], ['iphone-air', 'azulceu', 'p3']];
+  document.getElementById('vitrine').innerHTML = v.map(([id, c, cls]) => `<div class="ph ${cls}">${svgIphone(MODELOS.find(m => m.id === id), C[c][1])}</div>`).join('');
+  const menor = Math.min(...MODELOS.map(aPartir));
+  document.getElementById('faixa').innerHTML = [
+    [MODELOS.length + ' modelos', 'do iPhone 14 ao 17 Pro Max'],
+    ['a partir de ' + brl(menor), 'por mês'],
+    ['1 a 4 anos', 'você escolhe o plano'],
+    ['R$ 0', 'para entrar na lista de espera']
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+  desenharGrade();
+  pelaUrl();
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add('vis'); io.unobserve(x.target); } }), {threshold: .12}) : null;
+  document.querySelectorAll('.rev').forEach(el => io ? io.observe(el) : el.classList.add('vis'));
+})();
+</script>
+</body>
+</html>
