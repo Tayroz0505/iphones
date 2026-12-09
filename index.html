@@ -426,7 +426,7 @@ footer .wrap > div:last-child{max-width:560px}
     <div class="wrap">
       <div class="titulo rev"><div><span class="eyebrow">Passo a passo</span><h2>Como funciona</h2></div></div>
       <div class="passos">
-        <div class="passo rev" style="--d:0ms"><div class="n">1</div><h3>Escolha o iPhone</h3><p>Escolha o modelo e o plano de 1 a 4 anos. Quanto maior o plano, menor a mensalidade.</p></div>
+        <div class="passo rev" style="--d:0ms"><div class="n">1</div><h3>Escolha o iPhone</h3><p>Escolha o modelo e o plano de 12 a 48 meses. Quanto maior o plano, menor a mensalidade.</p></div>
         <div class="passo rev" style="--d:100ms"><div class="n">2</div><h3>Faça o cadastro</h3><p>Deixe seu nome, WhatsApp e CPF. Sem consulta ao SPC e Serasa, e sem pagar nada.</p></div>
         <div class="passo rev" style="--d:200ms"><div class="n">3</div><h3>A gente te chama</h3><p>Entramos em contato pelo WhatsApp para confirmar o aparelho, a cor disponível e os dados.</p></div>
         <div class="passo rev" style="--d:300ms"><div class="n">4</div><h3>Use e pague por mês</h3><p>Você fica com o iPhone e paga a mensalidade combinada, todo mês, pelo tempo do plano.</p></div>
@@ -449,7 +449,7 @@ footer .wrap > div:last-child{max-width:560px}
       <div class="faq">
         <details class="rev"><summary>Tenho nome sujo. Posso assinar?</summary><p>Pode. A gente não consulta SPC nem Serasa. Você faz o cadastro, a gente entra em contato pelo WhatsApp e combina tudo com você.</p></details>
         <details class="rev"><summary>O que vem junto com o iPhone?</summary><p>Capa, película, carregador (fonte e cabo), seguro, manutenção e suporte 24 horas. Tudo já está incluso na mensalidade.</p></details>
-        <details class="rev"><summary>O que é a assinatura de iPhone?</summary><p>Você usa o iPhone pagando uma mensalidade fixa, pelo tempo do plano que escolher (de 1 a 4 anos), sem precisar pagar o aparelho todo de uma vez.</p></details>
+        <details class="rev"><summary>O que é a assinatura de iPhone?</summary><p>Você usa o iPhone pagando uma mensalidade fixa, pelo tempo do plano que escolher (de 12 a 48 meses), sem precisar pagar o aparelho todo de uma vez.</p></details>
         <details class="rev"><summary>Posso escolher a memória e a cor?</summary><p>Todos os iPhones vêm com a memória inicial do modelo: 128 GB, ou 256 GB nos modelos que já começam nessa memória (15 Pro Max, 16 Pro Max, 17 Pro e 17 Pro Max). A cor é definida pela loja, conforme a disponibilidade.</p></details>
         <details class="rev"><summary>Por que lista de espera?</summary><p>Os aparelhos chegam aos poucos. Quem faz o cadastro é chamado primeiro, na ordem de chegada, assim que o modelo escolhido estiver disponível.</p></details>
         <details class="rev"><summary>Preciso pagar para fazer o cadastro?</summary><p>Não. O cadastro é grátis e não obriga você a nada. Só confirmamos a assinatura quando conversarmos com você.</p></details>
@@ -483,7 +483,7 @@ const SUPABASE_KEY = 'sb_publishable_koeQ9AdywVIT_Y3_SGPKmQ_cMJyEPvF';
 
 // ====== Catálogo ======
 // Cada iPhone vem só na memória inicial; a cor a loja escolhe conforme a disponibilidade.
-// p = mensalidade nos planos de 1, 2, 3 e 4 anos (12, 24, 36 e 48 meses). Para mudar um preço, troque aqui.
+// p = mensalidade nos planos de 12, 24, 36 e 48 meses. Para mudar um preço, troque aqui.
 // cores = fotos que vão passando (a primeira aparece primeiro); t = segundos entre uma cor e outra.
 // Cada iPhone tem um tempo diferente para as fotos não trocarem todas juntas.
 // Fotos oficiais da Apple, em fotos/<id>-<cor>.webp
@@ -521,7 +521,7 @@ const pilha = (m, prio = false) => m.cores.map((c, i) => `<img src="${foto(m, c)
 const valor = (m, meses) => m.p[PLANOS.indexOf(meses)];
 const aPartir = m => Math.min(...m.p);
 const brl = v => v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
-const anosTxt = n => n === 12 ? '1 ano' : (n / 12) + ' anos';
+const mesesTxt = n => n + ' meses';
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -658,13 +658,13 @@ function montarInicio(){
   const menor = Math.min(...MODELOS.map(aPartir));
   document.getElementById('selos').innerHTML = ['Pode assinar com nome sujo', 'Mensalidade fixa', 'Não prende o limite do cartão', 'Atendimento pelo WhatsApp']
     .map(t => `<span class="selo">${I.ok}${t}</span>`).join('');
-  const frases = ['Sem consulta ao SPC e Serasa', 'Pode assinar com nome sujo', 'Mensalidade fixa', 'Do iPhone 14 ao 17 Pro Max', 'A partir de ' + brl(menor) + ' por mês', 'Capa, película e carregador inclusos', 'Seguro e manutenção inclusos', 'Suporte 24 horas', 'Planos de 1 a 4 anos'];
+  const frases = ['Sem consulta ao SPC e Serasa', 'Pode assinar com nome sujo', 'Mensalidade fixa', 'Do iPhone 14 ao 17 Pro Max', 'A partir de ' + brl(menor) + ' por mês', 'Capa, película e carregador inclusos', 'Seguro e manutenção inclusos', 'Suporte 24 horas', 'Planos de 12 a 48 meses'];
   const uma = frases.map(f => `<span>${h(f)}</span>`).join('');
   document.getElementById('trilho').innerHTML = uma + uma;
   document.getElementById('faixa').innerHTML = `
     <div class="rev"><b data-n="${MODELOS.length}" data-pos=" modelos">${MODELOS.length} modelos</b><span>do iPhone 14 ao 17 Pro Max</span></div>
     <div class="rev" style="--d:90ms"><b data-n="${menor}" data-brl>${brl(menor)}</b><span>mensalidade a partir de</span></div>
-    <div class="rev" style="--d:180ms"><b data-n="4" data-pos=" planos">4 planos</b><span>de 1, 2, 3 ou 4 anos</span></div>
+    <div class="rev" style="--d:180ms"><b data-n="4" data-pos=" planos">4 planos</b><span>de 12, 24, 36 ou 48 meses</span></div>
     <div class="rev" style="--d:270ms"><b>Sem SPC</b><span>nem Serasa: aceitamos nome sujo</span></div>`;
   montarComparar();
   document.getElementById('limpo').innerHTML = `<div class="ic">${I.pessoa}</div><div><h3>Nome sujo? Pode assinar.</h3><p>A Atacado Continental não consulta SPC nem Serasa. Faça seu cadastro e a gente entra em contato pelo WhatsApp.</p></div>`;
@@ -703,7 +703,7 @@ function montarComparar(){
     <div class="cmp-l cmp-total rev">
       <div class="rot">Para sair com tudo</div>
       <div class="com"><div class="cel"><b class="grande"><span data-n="${total}" data-brl>${brl(total)}</span></b><small>aparelho, capa, película e carregador, sem seguro</small></div></div>
-      <div class="alu"><div class="cel"><b class="grande dourado"><span data-n="${aPartir(m)}" data-brl>${brl(aPartir(m))}</span><em>/mês</em></b><small>a partir de, no plano de 4 anos, com tudo incluso</small></div></div>
+      <div class="alu"><div class="cel"><b class="grande dourado"><span data-n="${aPartir(m)}" data-brl>${brl(aPartir(m))}</span><em>/mês</em></b><small>a partir de, no plano de 48 meses, com tudo incluso</small></div></div>
     </div>`;
   document.getElementById('cmp-pe').innerHTML = `<p>Preços da loja oficial da Apple no Brasil: iPhone 17 Pro Max de 256 GB e troca de tela pelo preço de lançamento (set/2025); capa de silicone, película e carregador de 20W em dez/2026. Valores de referência.</p>
     <a class="btn btn-ouro" href="${linkModelo(m)}" target="_blank" rel="noopener">Ver planos do iPhone 17 Pro Max</a>`;
@@ -737,7 +737,7 @@ function montarProduto(m){
           <span class="ficha verde">${I.escudo}Sem consulta ao SPC e Serasa</span>
         </div>
         <div class="grupo"><div class="lbl">Escolha o plano</div>
-          <div class="planos">${PLANOS.map(p => `<button class="op" data-meses="${p}">${anosTxt(p)}<small>${brl(valor(m, p))}</small></button>`).join('')}</div></div>
+          <div class="planos">${PLANOS.map(p => `<button class="op" data-meses="${p}">${mesesTxt(p)}<small>${brl(valor(m, p))}</small></button>`).join('')}</div></div>
         <div class="caixa-preco">
           <div class="v"><span id="valor"></span><em>/mês</em></div>
           <div class="s" id="economia"></div>
@@ -787,8 +787,8 @@ function escolherPlano(meses, animar = true){
   const v = valor(m, meses), v12 = valor(m, 12), el = document.getElementById('valor');
   animarNumero(animar ? sel.mostrado : v, v, 500, x => el.textContent = brl(x));
   sel.mostrado = v;
-  document.getElementById('economia').innerHTML = `Plano de ${meses} meses<br>${meses > 12 && v12 > v ? `<b>${brl(v12 - v)} a menos por mês</b> que o plano de 1 ano` : 'Menor compromisso'}`;
-  document.getElementById('resumo').innerHTML = `<b>${h(m.nome)} · ${h(m.cap)}</b> · plano de ${anosTxt(meses)} · <b>${brl(v)}/mês</b>`;
+  document.getElementById('economia').innerHTML = `Plano de ${meses} meses<br>${meses > 12 && v12 > v ? `<b>${brl(v12 - v)} a menos por mês</b> que o plano de 12 meses` : 'Menor compromisso'}`;
+  document.getElementById('resumo').innerHTML = `<b>${h(m.nome)} · ${h(m.cap)}</b> · plano de ${mesesTxt(meses)} · <b>${brl(v)}/mês</b>`;
 }
 function abrirForm(){
   document.getElementById('caixa-form').classList.add('on');
@@ -849,7 +849,7 @@ async function enviar(form){
     caixa.querySelector(':scope > div').innerHTML = `<div class="ok">
       <div class="icone"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
       <h2>Cadastro recebido, ${h(nome.split(' ')[0])}!</h2>
-      <p>Você está na lista de espera do <b style="color:var(--txt)">${h(m.nome)} (${h(m.cap)})</b>, plano de ${anosTxt(meses)}. A nossa equipe vai entrar em contato com você pelo WhatsApp em breve.</p>
+      <p>Você está na lista de espera do <b style="color:var(--txt)">${h(m.nome)} (${h(m.cap)})</b>, plano de ${mesesTxt(meses)}. A nossa equipe vai entrar em contato com você pelo WhatsApp em breve.</p>
       <a class="btn btn-ouro" href="./#iphones">Ver outros iPhones</a>
     </div>`;
     document.querySelectorAll('[data-meses]').forEach(b => b.disabled = true);
