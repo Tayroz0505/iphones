@@ -184,6 +184,17 @@ section.bloco{padding:84px 0 20px}
 .cmp-total .grande{font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cmp-total .com .grande{color:var(--red2)}
 .cmp-total .grande em{font-style:normal;font-size:14px;letter-spacing:0;-webkit-text-fill-color:var(--mut)}
+.cmp-abas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.cmp-aba{position:relative;overflow:hidden;padding:13px 16px 15px;border-radius:16px;border:1px solid var(--line);background:#0d0d0d;color:var(--mut);font-weight:800;font-size:14px;text-align:left;transition:border-color .3s,color .3s,background .3s}
+.cmp-aba:hover{color:var(--txt)}
+.cmp-aba small{display:block;font-size:12px;font-weight:700;color:var(--dim);margin-top:1px}
+.cmp-aba.on{border-color:#3a3115;background:#14110a;color:var(--txt)}
+.cmp-aba.on small{color:var(--gold2)}
+.cmp-aba i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold-g)}
+.cmp-aba.feito i{width:100%;opacity:.3}
+.cmp-aba.on i{animation:encher 20s linear forwards}
+.cmp-abas.parado .cmp-aba.on i{animation-play-state:paused}
+.cmp.trocou .cmp-l{animation:subir .55s var(--ease) backwards;animation-delay:var(--d,0ms)}
 .cmp-pe{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:16px}
 .cmp-pe p{font-size:12.5px;color:var(--dim);max-width:640px}
 
@@ -344,6 +355,9 @@ footer .wrap > div:last-child{max-width:560px}
   .cmp-total .grande{font-size:21px}
   .cmp-total .grande em{font-size:11px}
   .cmp-pe .btn{width:100%}
+  .cmp-abas{gap:6px}
+  .cmp-aba{padding:10px 10px 12px;font-size:12.5px;border-radius:14px;line-height:1.3}
+  .cmp-aba small{font-size:11px}
   .passos{grid-template-columns:1fr;gap:12px}
   .limpo{flex-direction:column;align-items:flex-start;padding:22px}
   .ordem{margin-left:0;width:100%}
@@ -415,7 +429,7 @@ footer .wrap > div:last-child{max-width:560px}
     <div class="wrap">
       <div class="titulo rev">
         <div><span class="eyebrow">Catálogo</span><h2>Escolha seu iPhone</h2></div>
-        <p>Toque no iPhone para ver os planos. Ele abre numa nova aba com o valor da mensalidade e o cadastro.</p>
+        <p>Toque no iPhone para ver os planos, o valor da mensalidade e fazer o cadastro.</p>
       </div>
       <div class="filtros" id="filtros"></div>
       <div class="grade" id="grade"></div>
@@ -436,7 +450,8 @@ footer .wrap > div:last-child{max-width:560px}
 
   <section class="bloco" id="comparar">
     <div class="wrap">
-      <div class="titulo rev"><div><span class="eyebrow">Compare</span><h2>Comprar ou alugar?</h2></div><p>A conta de um iPhone 17 Pro Max de 256 GB: comprando na loja da Apple ou alugando com a Atacado Continental.</p></div>
+      <div class="titulo rev"><div><span class="eyebrow">Compare</span><h2>Comprar ou alugar?</h2></div><p>Quanto custa ter o iPhone comprando na loja da Apple ou alugando com a Atacado Continental. O modelo troca sozinho a cada 20 segundos.</p></div>
+      <div class="cmp-abas" id="cmp-abas"></div>
       <div class="cmp" id="cmp"></div>
       <div class="cmp-pe" id="cmp-pe"></div>
       <div class="limpo rev" id="limpo"></div>
@@ -465,7 +480,7 @@ footer .wrap > div:last-child{max-width:560px}
   </section>
 </main>
 
-<!-- ============ Página de um iPhone (abre em nova aba: ?m=iphone-16-pro) ============ -->
+<!-- ============ Página de um iPhone (abre na mesma janela: ?m=iphone-16-pro) ============ -->
 <main id="pagina" hidden></main>
 
 <footer>
@@ -595,7 +610,7 @@ const estado = {serie: 'todos', ordem: 'novos'};
 const SERIES = [['todos', 'Todos'], [17, 'iPhone 17'], [16, 'iPhone 16'], [15, 'iPhone 15'], [14, 'iPhone 14']];
 
 function cardHtml(m, i){
-  return `<a class="card entra" style="--d:${(i % 4) * 80}ms" href="${linkModelo(m)}" target="_blank" rel="noopener" aria-label="Ver planos do ${h(m.nome)} (abre em nova aba)">
+  return `<a class="card entra" style="--d:${(i % 4) * 80}ms" href="${linkModelo(m)}" aria-label="Ver planos do ${h(m.nome)}">
     ${m.tag ? `<span class="tag ${m.verde ? 'verde' : ''}">${h(m.tag)}</span>` : ''}
     <div class="foto cores" data-t="${m.t}" data-nome="${h(m.nome)}">${pilha(m)}</div>
     <div class="corpo">
@@ -624,8 +639,8 @@ function montarPalco(){
   const ms = VITRINE.map(id => MODELOS.find(m => m.id === id));
   const palco = document.getElementById('palco');
   palco.innerHTML = `<div class="barras">${ms.map((m, i) => `<button aria-label="Mostrar ${h(m.nome)}" data-ir="${i}"><b></b></button>`).join('')}</div>
-    ${ms.map((m, i) => `<a class="slide" href="${linkModelo(m)}" target="_blank" rel="noopener" tabindex="-1" aria-label="${h(m.nome)}"><img src="${foto(m)}" alt="${h(m.nome)}" width="612" height="760" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></a>`).join('')}
-    <div class="legenda"><div class="txt" id="leg-txt"></div><a class="btn btn-ouro" id="leg-btn" target="_blank" rel="noopener">Ver planos</a></div>`;
+    ${ms.map((m, i) => `<a class="slide" href="${linkModelo(m)}" tabindex="-1" aria-label="${h(m.nome)}"><img src="${foto(m)}" alt="${h(m.nome)}" width="612" height="760" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></a>`).join('')}
+    <div class="legenda"><div class="txt" id="leg-txt"></div><a class="btn btn-ouro" id="leg-btn">Ver planos</a></div>`;
   let atual = -1;
   const slides = palco.querySelectorAll('.slide'), barras = palco.querySelectorAll('.barras button');
   function mostrar(n){
@@ -671,43 +686,73 @@ function montarInicio(){
   desenharGrade();
 }
 
-// ====== Comprar ou alugar (iPhone 17 Pro Max de 256 GB) ======
-// Preços da loja oficial da Apple no Brasil. Para atualizar, troque aqui.
-// iphone e tela: preço de lançamento (set/2025); capa de silicone, película Belkin e carregador de 20W: dez/2026.
-const COMPRA = {iphone: 12499, capa: 529, pelicula: 329, fonte: 219, tela: 3282};
-function montarComparar(){
-  const m = MODELOS.find(x => x.id === 'iphone-17-pro-max');
+// ====== Comprar ou alugar: troca de iPhone a cada 20 segundos ======
+// preco = preço oficial de lançamento na loja da Apple Brasil; tela = troca de tela na tabela de reparos da Apple (dez/2026).
+// Capa, película e carregador são valores de referência. Para atualizar, troque aqui.
+const COMPARAR = [
+  {id: 'iphone-17-pro-max', preco: 12499, tela: 3329},
+  {id: 'iphone-14', preco: 7599, tela: 2269},
+  {id: 'iphone-16-pro', preco: 10499, tela: 2849}
+];
+const ACESSORIOS = {capa: 197, pelicula: 141, fonte: 219};
+const JUROS = 0.018;   // 1,8% por parcela, no cartão
+const PARCELAS = 12;
+const cmpEstado = {i: 0};
+
+function mostrarComparar(n, primeira = false){
+  cmpEstado.i = n;
+  const c = COMPARAR[n], m = MODELOS.find(x => x.id === c.id), A = ACESSORIOS;
   const reais = v => brl(v).replace(',00', '');
-  const total = COMPRA.iphone + COMPRA.capa + COMPRA.pelicula + COMPRA.fonte;
+  const parcelado = c.preco * (1 + JUROS * PARCELAS);
+  const total = c.preco + A.capa + A.pelicula + A.fonte;
+  const taxa = (JUROS * 100).toLocaleString('pt-BR') + '%';
   const ic = {nao: I.x, sim: I.ok, mais: I.mais, neutro: I.caixa};
-  const cel = (tipo, b, s = '') => `<span class="ic-c ${tipo}">${ic[tipo]}</span><div class="cel"><b>${b}</b>${s ? `<small>${s}</small>` : ''}</div>`;
+  const cel = (tipo, b, sm = '') => `<span class="ic-c ${tipo}">${ic[tipo]}</span><div class="cel"><b>${b}</b>${sm ? `<small>${sm}</small>` : ''}</div>`;
   const linhas = [
-    ['Para começar', cel('nao', reais(COMPRA.iphone) + ' à vista', 'ou 12x de ' + brl(COMPRA.iphone / 12) + ' no cartão'), cel('sim', 'R$ 0 de entrada', 'Você paga só a mensalidade')],
+    ['Para começar', cel('nao', reais(c.preco) + ' à vista', `ou ${PARCELAS}x de ${brl(parcelado / PARCELAS)} com juros de ${taxa} por parcela`), cel('sim', 'R$ 0 de entrada', 'Você paga só a mensalidade')],
     ['Nome sujo', cel('nao', 'Só à vista', 'para parcelar precisa de nome limpo e limite'), cel('sim', 'Pode alugar', 'Não consultamos SPC nem Serasa')],
-    ['Limite do cartão', cel('nao', 'Prende ' + reais(COMPRA.iphone), 'do limite, se parcelar'), cel('sim', 'Não usa o limite', 'Paga por mês, no link ou Pix')],
-    ['Capa', cel('mais', '+ ' + reais(COMPRA.capa), 'capa de silicone da Apple'), cel('sim', 'Inclusa')],
-    ['Película', cel('mais', '+ ' + reais(COMPRA.pelicula), 'película vendida na Apple'), cel('sim', 'Inclusa')],
-    ['Carregador (fonte)', cel('mais', '+ ' + reais(COMPRA.fonte), 'não vem na caixa'), cel('sim', 'Incluso')],
+    ['Limite do cartão', cel('nao', 'Prende ' + reais(Math.round(parcelado)), `do limite, se parcelar em ${PARCELAS}x`), cel('sim', 'Não usa o limite', 'Paga por mês, no link ou Pix')],
+    ['Capa', cel('mais', '+ ' + reais(A.capa), 'comprada à parte'), cel('sim', 'Inclusa')],
+    ['Película', cel('mais', '+ ' + reais(A.pelicula), 'comprada à parte'), cel('sim', 'Inclusa')],
+    ['Carregador (fonte)', cel('mais', '+ ' + reais(A.fonte), 'não vem na caixa'), cel('sim', 'Incluso')],
     ['Cabo', cel('neutro', 'Vem na caixa'), cel('sim', 'Incluso')],
     ['Seguro', cel('nao', 'Não tem', 'contrata e paga à parte'), cel('sim', 'Incluso')],
-    ['Manutenção', cel('nao', 'Por sua conta', 'trocar a tela custa ' + reais(COMPRA.tela) + ' na Apple'), cel('sim', 'Inclusa')],
+    ['Manutenção', cel('nao', 'Por sua conta', 'trocar a tela custa ' + reais(c.tela) + ' na Apple'), cel('sim', 'Inclusa')],
     ['Suporte 24 horas', cel('nao', 'Não tem'), cel('sim', 'Tem', 'a qualquer hora do dia')]
   ];
-  document.getElementById('cmp').innerHTML = `
-    <div class="cmp-l cmp-topo rev">
+  const vis = primeira ? '' : ' vis';
+  const box = document.getElementById('cmp');
+  pararCores(box);
+  box.innerHTML = `
+    <div class="cmp-l cmp-topo rev${vis}">
       <div class="rot"><div class="mini cores" data-t="${m.t}" data-nome="${h(m.nome)}">${pilha(m)}</div><div class="cel"><b>${h(m.nome)}</b><small>${h(m.cap)}</small></div></div>
       <div class="com"><span class="ic-c nao">${I.sacola}</span><div class="cel"><b>Comprar</b><small>pagando o aparelho na loja</small></div></div>
       <div class="alu"><img class="logo-mini" src="logo.png" alt=""><div class="cel"><b class="dourado">Alugar</b><small>com a Atacado Continental</small></div><span class="melhor">Melhor escolha</span></div>
     </div>
-    ${linhas.map(([rot, com, alu], i) => `<div class="cmp-l rev" style="--d:${i * 50}ms"><div class="rot">${rot}</div><div class="com">${com}</div><div class="alu">${alu}</div></div>`).join('')}
-    <div class="cmp-l cmp-total rev">
+    ${linhas.map(([rot, com, alu], i) => `<div class="cmp-l rev${vis}" style="--d:${i * 50}ms"><div class="rot">${rot}</div><div class="com">${com}</div><div class="alu">${alu}</div></div>`).join('')}
+    <div class="cmp-l cmp-total rev${vis}" style="--d:${linhas.length * 50}ms">
       <div class="rot">Para sair com tudo</div>
-      <div class="com"><div class="cel"><b class="grande"><span data-n="${total}" data-brl>${brl(total)}</span></b><small>aparelho, capa, película e carregador, sem seguro</small></div></div>
+      <div class="com"><div class="cel"><b class="grande"><span data-n="${total}" data-brl>${brl(total)}</span></b><small>à vista, com capa, película e carregador, sem seguro</small></div></div>
       <div class="alu"><div class="cel"><b class="grande dourado"><span data-n="${aPartir(m)}" data-brl>${brl(aPartir(m))}</span><em>/mês</em></b><small>a partir de, no plano de 48 meses, com tudo incluso</small></div></div>
     </div>`;
-  document.getElementById('cmp-pe').innerHTML = `<p>Preços da loja oficial da Apple no Brasil: iPhone 17 Pro Max de 256 GB e troca de tela pelo preço de lançamento (set/2025); capa de silicone, película e carregador de 20W em dez/2026. Valores de referência.</p>
-    <a class="btn btn-ouro" href="${linkModelo(m)}" target="_blank" rel="noopener">Ver planos do iPhone 17 Pro Max</a>`;
-  girarCores(document.getElementById('cmp'));
+  if (!primeira){ box.classList.add('trocou'); observar(box); }
+  girarCores(box);
+  // abas: a de agora enche em 20 segundos e passa para a próxima
+  document.querySelectorAll('.cmp-aba').forEach((b, i) => { b.classList.remove('on'); b.classList.toggle('feito', i < n); b.setAttribute('aria-pressed', i === n); });
+  const aba = document.querySelectorAll('.cmp-aba')[n];
+  void aba.offsetWidth;
+  aba.classList.add('on');
+  document.getElementById('cmp-pe').innerHTML = `<p>Preço oficial de lançamento de cada iPhone na loja da Apple Brasil e troca de tela pela tabela de reparos da Apple (dez/2026). Parcelado em ${PARCELAS}x com juros de ${taxa} por parcela. Capa, película e carregador: valores de referência.</p>
+    <a class="btn btn-ouro" href="${linkModelo(m)}">Ver planos do ${h(m.nome)}</a>`;
+}
+function montarComparar(){
+  const abas = document.getElementById('cmp-abas');
+  abas.innerHTML = COMPARAR.map((c, i) => { const m = MODELOS.find(x => x.id === c.id); return `<button class="cmp-aba" data-cmp="${i}">${h(m.nome)}<small>${brl(c.preco).replace(',00', '')}<span class="so-pc"> na Apple</span></small><i></i></button>`; }).join('');
+  abas.querySelectorAll('.cmp-aba i').forEach(b => b.addEventListener('animationend', () => mostrarComparar((cmpEstado.i + 1) % COMPARAR.length)));
+  abas.addEventListener('click', e => { const b = e.target.closest('[data-cmp]'); if (b) mostrarComparar(Number(b.dataset.cmp)); });
+  // só conta os 20 segundos enquanto o comparativo está na tela
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(x => abas.classList.toggle('parado', !x.isIntersecting)), {threshold: .15}).observe(document.getElementById('cmp'));
+  mostrarComparar(0, true);
 }
 
 // ====== Página de um iPhone ======
