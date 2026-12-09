@@ -703,15 +703,18 @@ function mostrarComparar(n, primeira = false){
   cmpEstado.i = n;
   const c = COMPARAR[n], m = MODELOS.find(x => x.id === c.id), A = ACESSORIOS;
   const reais = v => brl(v).replace(',00', '');
-  const parcelado = c.preco * (1 + JUROS * PARCELAS);
-  const total = c.preco + A.capa + A.pelicula + A.fonte;
+  // parcelado = preço à vista + juros de 1,8% por parcela (12x = 21,6%); a conta final usa o valor parcelado
+  const parcelado = Math.round(c.preco * (1 + JUROS * PARCELAS) * 100) / 100;
+  const total = parcelado + A.capa + A.pelicula + A.fonte;
   const taxa = (JUROS * 100).toLocaleString('pt-BR') + '%';
+  const taxaTotal = (JUROS * PARCELAS * 100).toLocaleString('pt-BR', {maximumFractionDigits: 1}) + '%';
   const ic = {nao: I.x, sim: I.ok, mais: I.mais, neutro: I.caixa};
   const cel = (tipo, b, sm = '') => `<span class="ic-c ${tipo}">${ic[tipo]}</span><div class="cel"><b>${b}</b>${sm ? `<small>${sm}</small>` : ''}</div>`;
   const linhas = [
-    ['Para começar', cel('nao', reais(c.preco) + ' à vista', `ou ${PARCELAS}x de ${brl(parcelado / PARCELAS)} com juros de ${taxa} por parcela`), cel('sim', 'R$ 0 de entrada', 'Você paga só a mensalidade')],
+    ['À vista', cel('nao', reais(c.preco), 'pagando tudo de uma vez'), cel('sim', 'R$ 0 de entrada', 'Você paga só a mensalidade')],
+    [`Parcelado em ${PARCELAS}x`, cel('nao', `${PARCELAS}x de ${brl(parcelado / PARCELAS)}`, `total de ${brl(parcelado)}, com ${taxaTotal} de juros (${taxa} por parcela)`), cel('sim', 'Mensalidade fixa', 'a partir de ' + brl(aPartir(m)) + ' por mês')],
     ['Nome sujo', cel('nao', 'Só à vista', 'para parcelar precisa de nome limpo e limite'), cel('sim', 'Pode alugar', 'Não consultamos SPC nem Serasa')],
-    ['Limite do cartão', cel('nao', 'Prende ' + reais(Math.round(parcelado)), `do limite, se parcelar em ${PARCELAS}x`), cel('sim', 'Não usa o limite', 'Paga por mês, no link ou Pix')],
+    ['Limite do cartão', cel('nao', 'Prende ' + brl(parcelado), `do limite, se parcelar em ${PARCELAS}x`), cel('sim', 'Não usa o limite', 'Paga por mês, no link ou Pix')],
     ['Capa', cel('mais', '+ ' + reais(A.capa), 'comprada à parte'), cel('sim', 'Inclusa')],
     ['Película', cel('mais', '+ ' + reais(A.pelicula), 'comprada à parte'), cel('sim', 'Inclusa')],
     ['Carregador (fonte)', cel('mais', '+ ' + reais(A.fonte), 'não vem na caixa'), cel('sim', 'Incluso')],
@@ -732,7 +735,7 @@ function mostrarComparar(n, primeira = false){
     ${linhas.map(([rot, com, alu], i) => `<div class="cmp-l rev${vis}" style="--d:${i * 50}ms"><div class="rot">${rot}</div><div class="com">${com}</div><div class="alu">${alu}</div></div>`).join('')}
     <div class="cmp-l cmp-total rev${vis}" style="--d:${linhas.length * 50}ms">
       <div class="rot">Para sair com tudo</div>
-      <div class="com"><div class="cel"><b class="grande"><span data-n="${total}" data-brl>${brl(total)}</span></b><small>à vista, com capa, película e carregador, sem seguro</small></div></div>
+      <div class="com"><div class="cel"><b class="grande"><span data-n="${total}" data-brl>${brl(total)}</span></b><small>parcelado em ${PARCELAS}x, com capa, película e carregador, sem seguro</small></div></div>
       <div class="alu"><div class="cel"><b class="grande dourado"><span data-n="${aPartir(m)}" data-brl>${brl(aPartir(m))}</span><em>/mês</em></b><small>a partir de, no plano de 48 meses, com tudo incluso</small></div></div>
     </div>`;
   if (!primeira){ box.classList.add('trocou'); observar(box); }
@@ -742,7 +745,7 @@ function mostrarComparar(n, primeira = false){
   const aba = document.querySelectorAll('.cmp-aba')[n];
   void aba.offsetWidth;
   aba.classList.add('on');
-  document.getElementById('cmp-pe').innerHTML = `<p>Preço oficial de lançamento de cada iPhone na loja da Apple Brasil e troca de tela pela tabela de reparos da Apple (dez/2026). Parcelado em ${PARCELAS}x com juros de ${taxa} por parcela. Capa, película e carregador: valores de referência.</p>
+  document.getElementById('cmp-pe').innerHTML = `<p>Preço oficial de lançamento de cada iPhone na loja da Apple Brasil e troca de tela pela tabela de reparos da Apple (dez/2026). Parcelado em ${PARCELAS}x com juros de ${taxa} por parcela (${taxaTotal} no total). Capa, película e carregador: valores de referência.</p>
     <a class="btn btn-ouro" href="${linkModelo(m)}">Ver planos do ${h(m.nome)}</a>`;
 }
 function montarComparar(){
