@@ -153,6 +153,19 @@ section.bloco{padding:84px 0 20px}
 .passo h3{font-size:17px;margin-bottom:6px}
 .passo p{color:var(--mut);font-size:14px}
 
+/* linha do tempo da assinatura */
+.linha{max-width:640px;margin:28px auto 0;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 26px}
+.linha h3{font-size:19px;margin-bottom:20px}
+.linha-passo{position:relative;display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:start;padding-bottom:24px}
+.linha-passo:last-child{padding-bottom:0}
+.linha-passo::before{content:"";position:absolute;left:51px;top:40px;bottom:0;width:2px;background:var(--line2)}
+.linha-passo:last-child::before{display:none}
+.pilula{position:relative;z-index:1;display:block;width:104px;padding:9px 0;border-radius:999px;background:#262626;color:#fff;font-weight:800;font-size:13px;text-align:center}
+.pilula.dourado{background:var(--gold-g);color:#1a1405}
+.linha-passo p{color:var(--txt);font-size:15px;line-height:1.5;padding-top:7px}
+.linha-passo p b{color:var(--gold2)}
+@media (max-width:380px){.linha{padding:22px 18px}.linha-passo{grid-template-columns:88px 1fr;gap:14px}.pilula{width:88px}.linha-passo::before{left:43px}}
+
 /* comprar x alugar */
 .cmp{border-radius:28px;border:1px solid var(--line);background:#0b0b0b;overflow:hidden}
 .cmp-l{display:grid;grid-template-columns:30% 35% 35%;border-top:1px solid #181818}
@@ -444,6 +457,12 @@ footer .wrap > div:last-child{max-width:560px}
         <div class="passo rev" style="--d:100ms"><div class="n">2</div><h3>Faça o cadastro</h3><p>Deixe seu nome, WhatsApp e CPF. Sem consulta ao SPC e Serasa, e sem pagar nada.</p></div>
         <div class="passo rev" style="--d:200ms"><div class="n">3</div><h3>A gente te chama</h3><p>Entramos em contato pelo WhatsApp para confirmar o aparelho, a cor disponível e os dados.</p></div>
         <div class="passo rev" style="--d:300ms"><div class="n">4</div><h3>Use e pague por mês</h3><p>Você fica com o iPhone e paga a mensalidade combinada, todo mês, pelo tempo do plano.</p></div>
+      </div>
+      <div class="linha rev" style="--d:120ms">
+        <h3>Sua assinatura, mês a mês</h3>
+        <div class="linha-passo"><span class="pilula">Início</span><p>Você recebe o iPhone com capa, película e carregador. Seguro e manutenção inclusos.</p></div>
+        <div class="linha-passo"><span class="pilula">Todo mês</span><p>Você paga a mensalidade fixa, sempre o mesmo valor, pelo link ou Pix que enviamos no WhatsApp.</p></div>
+        <div class="linha-passo"><span class="pilula dourado">Plano longo</span><p><b>Quanto maior o plano, menor a mensalidade:</b> de 24, 36 ou 48 meses.</p></div>
       </div>
     </div>
   </section>
